@@ -1,0 +1,201 @@
+graph Conceptual_EER {
+  graph [
+    rankdir=TB,
+    splines=line,
+    nodesep=0.60,
+    ranksep=0.80,
+    bgcolor="white",
+    pad=0.35,
+    fontname="Arial",
+    fontsize=14,
+    labelloc="t",
+    label=< <B>Al-Rawabi Hotel Reservation System — Conceptual Chen EER Diagram</B><BR/><FONT POINT-SIZE="10" COLOR="#475569">Total/Overlapping Specialization (PERSON), Dependent_ID PK, Derived Attributes &amp; Historical Snapshots</FONT> >
+  ];
+
+  node [fontname="Arial", fontsize=10, style="filled"];
+  edge [fontname="Arial", fontsize=9, color="#1E293B", penwidth=1.5];
+
+  // =========================================================
+  // 1. ENTITIES (Rectangles)
+  // =========================================================
+  node [shape=box, style="rounded,filled", fillcolor="#DCE8F7", color="#1B365D", penwidth=2.0, width=1.50, height=0.55];
+  PERSON      [label=< <B><FONT COLOR="#1B365D">PERSON</FONT></B> >];
+  EMPLOYEE    [label=< <B><FONT COLOR="#1B365D">EMPLOYEE</FONT></B> >];
+  GUEST       [label=< <B><FONT COLOR="#1B365D">GUEST</FONT></B> >];
+  DEPENDENT   [label=< <B><FONT COLOR="#1B365D">DEPENDENT</FONT></B> >];
+  RESERVATION [label=< <B><FONT COLOR="#1B365D">RESERVATION</FONT></B> >];
+  ROOM        [label=< <B><FONT COLOR="#1B365D">ROOM</FONT></B> >];
+  SERVICE     [label=< <B><FONT COLOR="#1B365D">SERVICE</FONT></B> >];
+
+  // =========================================================
+  // 2. SPECIALIZATION CIRCLE (Total, Overlapping 'o')
+  // =========================================================
+  spec_o [
+    shape=circle,
+    style="filled",
+    fillcolor="white",
+    color="#1B365D",
+    penwidth=2.0,
+    width=0.45,
+    fixedsize=true,
+    label=< <B><FONT COLOR="#1B365D" POINT-SIZE="12">o</FONT></B> >
+  ];
+
+  // =========================================================
+  // 3. RELATIONSHIPS (Diamonds)
+  // =========================================================
+  node [shape=diamond, style="filled", fillcolor="#FFEDD5", color="#C2410C", penwidth=1.8, width=1.40, height=0.74];
+  Supervises [label=< <B><FONT COLOR="#7C2D12">Supervises</FONT></B> >];
+  Manages    [label=< <B><FONT COLOR="#7C2D12">Manages</FONT></B> >];
+  Makes      [label=< <B><FONT COLOR="#7C2D12">Makes</FONT></B> >];
+  Has        [label=< <B><FONT COLOR="#7C2D12">Has</FONT></B> >];
+  Includes   [label=< <B><FONT COLOR="#7C2D12">Includes</FONT></B> >];
+  Requests   [label=< <B><FONT COLOR="#7C2D12">Requests</FONT></B> >];
+
+  // =========================================================
+  // 4. ATTRIBUTES (Ellipses)
+  // =========================================================
+  // Primary Key Attributes (Solid Underline)
+  node [shape=ellipse, style="filled", fillcolor="#DCFCE7", color="#15803D", penwidth=1.5, width=1.15, height=0.42];
+  Person_ID    [label=< <B><U><FONT COLOR="#14532D">Person_ID</FONT></U></B> >];
+  Dependent_ID [label=< <B><U><FONT COLOR="#14532D">Dependent_ID</FONT></U></B> >];
+  Res_ID       [label=< <B><U><FONT COLOR="#14532D">Res_ID</FONT></U></B> >];
+  Room_No      [label=< <B><U><FONT COLOR="#14532D">Room_No</FONT></U></B> >];
+  Service_ID   [label=< <B><U><FONT COLOR="#14532D">Service_ID</FONT></U></B> >];
+
+  // Composite & Regular Attributes
+  Full_Name        [label=< <FONT COLOR="#14532D">Full_Name</FONT> >];
+  First_Name       [label=< <FONT COLOR="#14532D">First_Name</FONT> >];
+  Middle_Name      [label=< <FONT COLOR="#14532D">Middle_Name</FONT> >];
+  Last_Name        [label=< <FONT COLOR="#14532D">Last_Name</FONT> >];
+  Hire_Date        [label=< <FONT COLOR="#14532D">Hire_Date</FONT> >];
+  National_ID      [label=< <FONT COLOR="#14532D">National_ID_or_Passport_No (UQ)</FONT> >];
+  Birth_Date       [label=< <FONT COLOR="#14532D">Birth_Date</FONT> >];
+  Dependent_Name   [label=< <FONT COLOR="#14532D">Dependent_Name</FONT> >];
+  Relationship     [label=< <FONT COLOR="#14532D">Relationship</FONT> >];
+  Gender           [label=< <FONT COLOR="#14532D">Gender</FONT> >];
+  Res_Date         [label=< <FONT COLOR="#14532D">Res_Date</FONT> >];
+  Check_In         [label=< <FONT COLOR="#14532D">Check_In</FONT> >];
+  Check_Out        [label=< <FONT COLOR="#14532D">Check_Out</FONT> >];
+  Rate_Per_Night   [label=< <FONT COLOR="#14532D">Rate_Per_Night</FONT> >];
+  Room_Type        [label=< <FONT COLOR="#14532D">Type</FONT> >];
+  Price_Per_Night  [label=< <FONT COLOR="#14532D">Price_Per_Night</FONT> >];
+  Service_Name     [label=< <FONT COLOR="#14532D">Service_Name (UQ)</FONT> >];
+  Cost             [label=< <FONT COLOR="#14532D">Cost</FONT> >];
+  Quantity         [label=< <FONT COLOR="#14532D">Quantity</FONT> >];
+  Unit_Cost_Req    [label=< <FONT COLOR="#14532D">Unit_Cost_At_Request</FONT> >];
+
+  // Multi-Valued Attribute (Double Border)
+  Phone_Numbers [
+    shape=ellipse,
+    peripheries=2,
+    style="filled",
+    fillcolor="#FEF3C7",
+    color="#B45309",
+    penwidth=1.5,
+    label=< <FONT COLOR="#78350F">Phone_Numbers</FONT> >
+  ];
+
+  // Derived Attributes (Dashed Purple Border)
+  node [shape=ellipse, style="dashed,filled", fillcolor="#F3E8FF", color="#7E22CE", penwidth=1.5];
+  Age                 [label=< <FONT COLOR="#581C87">Age</FONT> >];
+  Duration            [label=< <FONT COLOR="#581C87">Duration</FONT> >];
+  Total_Amount        [label=< <FONT COLOR="#581C87">Total_Amount</FONT> >];
+  Availability_Status [label=< <FONT COLOR="#581C87">Availability_Status</FONT> >];
+
+  // =========================================================
+  // 5. ATTRIBUTE CONNECTIONS (Straight Lines)
+  // =========================================================
+  // PERSON attributes
+  Person_ID -- PERSON;
+  Full_Name -- PERSON;
+  First_Name -- Full_Name;
+  Middle_Name -- Full_Name;
+  Last_Name -- Full_Name;
+  Phone_Numbers -- PERSON;
+
+  // EMPLOYEE attributes
+  Hire_Date -- EMPLOYEE;
+
+  // GUEST attributes
+  National_ID -- GUEST;
+  Birth_Date -- GUEST;
+  Birth_Date -- Age [style=dashed, color="#7E22CE"];
+
+  // DEPENDENT attributes (Dependent_ID = PK, Dependent_Name = regular)
+  DEPENDENT -- Dependent_ID;
+  DEPENDENT -- Dependent_Name;
+  DEPENDENT -- Relationship;
+  DEPENDENT -- Gender;
+
+  // RESERVATION attributes (Duration derived from BOTH Check_In and Check_Out)
+  RESERVATION -- Res_ID;
+  RESERVATION -- Res_Date;
+  RESERVATION -- Check_In;
+  RESERVATION -- Check_Out;
+  Check_In -- Duration [style=dashed, color="#7E22CE"];
+  Check_Out -- Duration [style=dashed, color="#7E22CE"];
+  RESERVATION -- Total_Amount [style=dashed, color="#7E22CE"];
+
+  // ROOM attributes
+  ROOM -- Room_No;
+  ROOM -- Room_Type;
+  ROOM -- Price_Per_Night;
+  ROOM -- Availability_Status [style=dashed, color="#7E22CE"];
+
+  // SERVICE attributes
+  SERVICE -- Service_ID;
+  SERVICE -- Service_Name;
+  SERVICE -- Cost;
+
+  // Relationship attributes (Rate_Per_Night ONLY on Includes!)
+  Includes -- Rate_Per_Night;
+  Requests -- Quantity;
+  Requests -- Unit_Cost_Req;
+
+  // =========================================================
+  // 6. SPECIALIZATION & RELATIONSHIP CONNECTIONS
+  //    Double Lines = Total Participation (#1E293B:white:#1E293B)
+  // =========================================================
+  // Total, Overlapping Specialization
+  PERSON -- spec_o [color="#1E293B:white:#1E293B", penwidth=1.5, label=" Total"];
+  spec_o -- EMPLOYEE;
+  spec_o -- GUEST;
+
+  // Recursive Supervises (Partial on both sides; Supervisor_ID <> Person_ID)
+  EMPLOYEE -- Supervises [label=" 0..1 (Supervisee)"];
+  Supervises -- EMPLOYEE [label=" 0..N (Supervisor; Supervisor_ID != Person_ID)"];
+
+  // Manages (Employee 0..N [Partial] — Reservation 1 [Total])
+  EMPLOYEE -- Manages [label=" 0..N"];
+  Manages -- RESERVATION [color="#1E293B:white:#1E293B", penwidth=1.5, label=" 1"];
+
+  // Makes (Guest 0..N [Partial] — Reservation 1 [Total])
+  GUEST -- Makes [label=" 0..N"];
+  Makes -- RESERVATION [color="#1E293B:white:#1E293B", penwidth=1.5, label=" 1"];
+
+  // Has (Guest 0..N [Partial] — Dependent 1 [Total])
+  GUEST -- Has [label=" 0..N"];
+  Has -- DEPENDENT [color="#1E293B:white:#1E293B", penwidth=1.5, label=" 1"];
+
+  // Includes (Reservation 1..N [Total] — Room 0..N [Partial])
+  RESERVATION -- Includes [color="#1E293B:white:#1E293B", penwidth=1.5, label=" 1..N"];
+  Includes -- ROOM [label=" 0..N"];
+
+  // Requests (Reservation 0..N [Partial] — Service 0..N [Partial])
+  RESERVATION -- Requests [label=" 0..N"];
+  Requests -- SERVICE [label=" 0..N"];
+
+  // =========================================================
+  // 7. CHEN EER NOTATION KEY
+  // =========================================================
+  legend [
+    shape=note,
+    style="filled",
+    fillcolor="#F8FAFC",
+    color="#CBD5E1",
+    fontsize=8.5,
+    fontname="Arial",
+    label="Chen EER Notation Key:\l• Single Line = Partial Participation  |  Double Line = Total Participation\l• Solid Underline = Primary Key (Person_ID, Dependent_ID, Res_ID, Room_No, Service_ID)\l• Dashed Purple Ellipse = Derived Attribute (Age, Duration, Total_Amount, Availability_Status)\l• Double-Bordered Gold Ellipse = Multi-Valued Attribute (Phone_Numbers)\l• Circle (o) = Overlapping Total Specialization (PERSON -> EMPLOYEE / GUEST)\l"
+  ];
+}

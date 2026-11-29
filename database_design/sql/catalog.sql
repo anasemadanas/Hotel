@@ -1,0 +1,21 @@
+USE hotel_reservation;
+CREATE TABLE TABLE_CATALOG (
+ Table_Name VARCHAR(64) NOT NULL,
+ Description VARCHAR(500) NOT NULL,
+ Table_Type VARCHAR(30) NOT NULL,
+ Estimated_Row_Count VARCHAR(20) NOT NULL,
+ Normalization_Level VARCHAR(30) NOT NULL,
+ Notes VARCHAR(500) NOT NULL,
+ PRIMARY KEY (Table_Name)
+) ENGINE=InnoDB;
+CREATE TABLE COLUMN_CATALOG (
+ Table_Name VARCHAR(64) NOT NULL,
+ Column_Name VARCHAR(64) NOT NULL,
+ Data_Type VARCHAR(64) NOT NULL,
+ Key_Type VARCHAR(20) NOT NULL,
+ Nullable ENUM('Yes','No') NOT NULL,
+ Default_Value VARCHAR(100) NOT NULL,
+ Description VARCHAR(500) NOT NULL,
+ PRIMARY KEY (Table_Name, Column_Name),
+ CONSTRAINT fk_column_catalog_table FOREIGN KEY (Table_Name) REFERENCES TABLE_CATALOG(Table_Name) ON DELETE CASCADE
+) ENGINE=InnoDB;
