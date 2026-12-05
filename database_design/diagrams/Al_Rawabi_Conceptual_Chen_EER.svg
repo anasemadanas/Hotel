@@ -1,0 +1,602 @@
+<?xml version="1.0" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1547pt" height="940pt" viewBox="0.00 0.00 1547.06 940.48">
+<g id="graph0" class="graph" transform="translate(4,936.47998046875) scale(1)" data-name="AlRawabi_Conceptual_Chen_EER">
+
+<polygon fill="#f8fafc" stroke="none" points="-4,4 -4,-936.48 1543.06,-936.48 1543.06,4 -4,4" style=""/>
+<text text-anchor="middle" x="769.53" y="-912.28" font-family="Helvetica,sans-Serif" font-size="18.00" fill="#0f172a" style="">Al-Rawabi Hotel Reservation System — Conceptual Chen EER Diagram</text>
+<!-- PERSON -->
+<g id="node1" class="node" pointer-events="visible" data-name="PERSON">
+
+<polygon fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2" points="748.76,-795.34 633.76,-795.34 633.76,-748.34 748.76,-748.34 748.76,-795.34" style=""/>
+<text text-anchor="middle" x="691.26" y="-768.84" font-family="Helvetica,sans-Serif" font-size="10.00" style="">PERSON</text>
+</g>
+<!-- ISA_PERSON -->
+<g id="node8" class="node" pointer-events="visible" data-name="ISA_PERSON">
+
+<ellipse fill="#ffffff" stroke="#0f172a" stroke-width="2" cx="691.26" cy="-688.32" rx="16" ry="16" style=""/>
+<text text-anchor="middle" x="691.26" y="-685.32" font-family="Helvetica,sans-Serif" font-size="10.00" style="">o</text>
+</g>
+<!-- PERSON&#45;&gt;ISA_PERSON -->
+<g id="edge7" class="edge" data-name="PERSON-&gt;ISA_PERSON">
+
+<path fill="none" stroke="black" stroke-width="1.4" d="M689.26,-747.68C689.26,-734.1 689.26,-717.47 689.26,-705.27" style=""/>
+<path fill="none" stroke="none" stroke-width="1.4" d="M691.26,-747.68C691.26,-734.1 691.26,-717.47 691.26,-705.27" style=""/>
+<path fill="none" stroke="black" stroke-width="1.4" d="M693.26,-747.68C693.26,-734.1 693.26,-717.47 693.26,-705.27" style=""/>
+</g>
+<!-- EMPLOYEE -->
+<g id="node2" class="node" pointer-events="visible" data-name="EMPLOYEE">
+
+<polygon fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2" points="403.16,-622.54 288.16,-622.54 288.16,-575.54 403.16,-575.54 403.16,-622.54" style=""/>
+<text text-anchor="middle" x="345.66" y="-596.04" font-family="Helvetica,sans-Serif" font-size="10.00" style="">EMPLOYEE</text>
+</g>
+<!-- SUPERVISES -->
+<g id="node9" class="node" pointer-events="visible" data-name="SUPERVISES">
+
+<polygon fill="#fef3c7" stroke="#b45309" stroke-width="1.8" points="108.06,-594.36 57.56,-567.36 108.06,-540.36 158.56,-567.36 108.06,-594.36" style=""/>
+<text text-anchor="middle" x="108.06" y="-564.36" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Supervises</text>
+</g>
+<!-- EMPLOYEE&#45;&gt;SUPERVISES -->
+<g id="edge11" class="edge" data-name="EMPLOYEE-&gt;SUPERVISES">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M287.4,-585.3C247.57,-578.77 195.34,-571.92 157.53,-568.33" style=""/>
+<text text-anchor="middle" x="219.96" y="-579.51" font-family="Helvetica,sans-Serif" font-size="9.00" style="">1</text>
+</g>
+<!-- HANDLES -->
+<g id="node10" class="node" pointer-events="visible" data-name="HANDLES">
+
+<polygon fill="#fef3c7" stroke="#b45309" stroke-width="1.8" points="496.86,-503.64 442.86,-476.64 496.86,-449.64 550.86,-476.64 496.86,-503.64" style=""/>
+<text text-anchor="middle" x="496.86" y="-473.64" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Handles</text>
+</g>
+<!-- EMPLOYEE&#45;&gt;HANDLES -->
+<g id="edge25" class="edge" data-name="EMPLOYEE-&gt;HANDLES">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M375.89,-574.56C405.54,-550.57 449.95,-514.61 475.91,-493.6" style=""/>
+<text text-anchor="middle" x="422.65" y="-536.78" font-family="Helvetica,sans-Serif" font-size="9.00" style="">N</text>
+</g>
+<!-- GUEST -->
+<g id="node3" class="node" pointer-events="visible" data-name="GUEST">
+
+<polygon fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2" points="1094.36,-622.54 979.36,-622.54 979.36,-575.54 1094.36,-575.54 1094.36,-622.54" style=""/>
+<text text-anchor="middle" x="1036.86" y="-596.04" font-family="Helvetica,sans-Serif" font-size="10.00" style="">GUEST</text>
+</g>
+<!-- MAKES -->
+<g id="node11" class="node" pointer-events="visible" data-name="MAKES">
+
+<polygon fill="#fef3c7" stroke="#b45309" stroke-width="1.8" points="928.86,-503.64 874.86,-476.64 928.86,-449.64 982.86,-476.64 928.86,-503.64" style=""/>
+<text text-anchor="middle" x="928.86" y="-473.64" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Makes</text>
+</g>
+<!-- GUEST&#45;&gt;MAKES -->
+<g id="edge30" class="edge" data-name="GUEST-&gt;MAKES">
+
+<path fill="none" stroke="black" stroke-width="1.4" d="M1013.76,-575.89C993.2,-552.59 962.7,-518.01 943.97,-496.79" style=""/>
+<path fill="none" stroke="none" stroke-width="1.4" d="M1015.26,-574.56C994.7,-551.26 964.2,-516.69 945.47,-495.47" style=""/>
+<path fill="none" stroke="black" stroke-width="1.4" d="M1016.76,-573.24C996.2,-549.94 965.7,-515.37 946.97,-494.15" style=""/>
+<text text-anchor="middle" x="977.12" y="-537.72" font-family="Helvetica,sans-Serif" font-size="9.00" style="">N</text>
+</g>
+<!-- HAS_DEP -->
+<g id="node12" class="node" pointer-events="visible" data-name="HAS_DEP">
+
+<polygon fill="#fef3c7" stroke="#b45309" stroke-width="1.8" points="1195.26,-503.67 1144.77,-476.64 1195.26,-449.61 1245.74,-476.64 1195.26,-503.67" style=""/>
+<polygon fill="none" stroke="#b45309" stroke-width="1.8" points="1195.26,-508.21 1136.29,-476.64 1195.26,-445.07 1254.23,-476.64 1195.26,-508.21" style=""/>
+<text text-anchor="middle" x="1195.26" y="-473.64" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Has</text>
+</g>
+<!-- GUEST&#45;&gt;HAS_DEP -->
+<g id="edge17" class="edge" data-name="GUEST-&gt;HAS_DEP">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M1068.53,-574.56C1098.69,-551.26 1143.43,-516.69 1170.89,-495.47" style=""/>
+<text text-anchor="middle" x="1117.21" y="-537.72" font-family="Helvetica,sans-Serif" font-size="9.00" style="">1</text>
+</g>
+<!-- Age -->
+<g id="node25" class="node" pointer-events="visible" data-name="Age">
+
+<ellipse fill="#f3e8ff" stroke="#7e22ce" stroke-dasharray="5,2" cx="1350.78" cy="-577.44" rx="27" ry="18" style=""/>
+<text text-anchor="middle" x="1350.78" y="-574.44" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Age</text>
+</g>
+<!-- GUEST&#45;&gt;Age -->
+<g id="edge16" class="edge" data-name="GUEST-&gt;Age">
+
+<path fill="none" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="5,2" d="M1095.17,-595.03C1163.26,-590.34 1272.99,-582.79 1323.61,-579.31" style=""/>
+</g>
+<!-- DEPENDENT -->
+<g id="node4" class="node" pointer-events="visible" data-name="DEPENDENT">
+
+<polygon fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2" points="1360.76,-363.34 1245.76,-363.34 1245.76,-316.34 1360.76,-316.34 1360.76,-363.34" style=""/>
+<polygon fill="none" stroke="#0f172a" stroke-width="2.2" points="1364.76,-367.34 1241.76,-367.34 1241.76,-312.34 1364.76,-312.34 1364.76,-367.34" style=""/>
+<text text-anchor="middle" x="1303.26" y="-336.84" font-family="Helvetica,sans-Serif" font-size="10.00" style="">DEPENDENT</text>
+</g>
+<!-- Dependent_ID -->
+<g id="node26" class="node" pointer-events="visible" data-name="Dependent_ID">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="1144.86" cy="-262.8" rx="50.1" ry="18" style=""/>
+<text text-anchor="start" x="1111.24" y="-260.8" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="10.00" style="">Dependent_ID</text>
+</g>
+<!-- DEPENDENT&#45;&gt;Dependent_ID -->
+<g id="edge19" class="edge" data-name="DEPENDENT-&gt;Dependent_ID">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M1244.73,-311.37C1221.11,-299.88 1194.85,-287.12 1175.19,-277.55" style=""/>
+</g>
+<!-- Dependent_Name -->
+<g id="node27" class="node" pointer-events="visible" data-name="Dependent_Name">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="1296.06" cy="-232.56" rx="58.36" ry="18" style=""/>
+<text text-anchor="middle" x="1296.06" y="-229.56" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Dependent_Name</text>
+</g>
+<!-- DEPENDENT&#45;&gt;Dependent_Name -->
+<g id="edge20" class="edge" data-name="DEPENDENT-&gt;Dependent_Name">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M1301.35,-311.37C1300.06,-292.25 1298.41,-267.62 1297.3,-251.02" style=""/>
+</g>
+<!-- Relationship -->
+<g id="node28" class="node" pointer-events="visible" data-name="Relationship">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="1339.26" cy="-428.4" rx="42.93" ry="18" style=""/>
+<text text-anchor="middle" x="1339.26" y="-425.4" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Relationship</text>
+</g>
+<!-- DEPENDENT&#45;&gt;Relationship -->
+<g id="edge21" class="edge" data-name="DEPENDENT-&gt;Relationship">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M1314.65,-367.86C1320.29,-381.75 1326.94,-398.11 1331.91,-410.32" style=""/>
+</g>
+<!-- Gender -->
+<g id="node29" class="node" pointer-events="visible" data-name="Gender">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="1353.66" cy="-287.28" rx="29.86" ry="18" style=""/>
+<text text-anchor="middle" x="1353.66" y="-284.28" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Gender</text>
+</g>
+<!-- DEPENDENT&#45;&gt;Gender -->
+<g id="edge22" class="edge" data-name="DEPENDENT-&gt;Gender">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M1330.52,-311.41C1333.21,-308.6 1335.87,-305.83 1338.38,-303.22" style=""/>
+</g>
+<!-- Dependent_Birth_Date -->
+<g id="node30" class="node" pointer-events="visible" data-name="Dependent_Birth_Date">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="1468.86" cy="-332.64" rx="38.06" ry="18" style=""/>
+<text text-anchor="middle" x="1468.86" y="-329.64" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Birth_Date</text>
+</g>
+<!-- DEPENDENT&#45;&gt;Dependent_Birth_Date -->
+<g id="edge23" class="edge" data-name="DEPENDENT-&gt;Dependent_Birth_Date">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M1365.39,-337.14C1387.42,-336.18 1411.53,-335.13 1430.93,-334.29" style=""/>
+</g>
+<!-- Dependent_Age -->
+<g id="node31" class="node" pointer-events="visible" data-name="Dependent_Age">
+
+<ellipse fill="#f3e8ff" stroke="#7e22ce" stroke-dasharray="5,2" cx="1512.06" cy="-404.64" rx="27" ry="18" style=""/>
+<text text-anchor="middle" x="1512.06" y="-401.64" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Age</text>
+</g>
+<!-- DEPENDENT&#45;&gt;Dependent_Age -->
+<g id="edge24" class="edge" data-name="DEPENDENT-&gt;Dependent_Age">
+
+<path fill="none" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="5,2" d="M1365.62,-359.19C1406.36,-371.84 1457.35,-387.66 1487.15,-396.91" style=""/>
+</g>
+<!-- RESERVATION -->
+<g id="node5" class="node" pointer-events="visible" data-name="RESERVATION">
+
+<polygon fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2" points="785.06,-374.14 655.06,-374.14 655.06,-327.14 785.06,-327.14 785.06,-374.14" style=""/>
+<text text-anchor="middle" x="720.06" y="-347.64" font-family="Helvetica,sans-Serif" font-size="10.00" style="">RESERVATION</text>
+</g>
+<!-- INCLUDES -->
+<g id="node13" class="node" pointer-events="visible" data-name="INCLUDES">
+
+<polygon fill="#fef3c7" stroke="#b45309" stroke-width="1.8" points="640.86,-211.32 586.86,-184.32 640.86,-157.32 694.86,-184.32 640.86,-211.32" style=""/>
+<text text-anchor="middle" x="640.86" y="-181.32" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Includes</text>
+</g>
+<!-- RESERVATION&#45;&gt;INCLUDES -->
+<g id="edge39" class="edge" data-name="RESERVATION-&gt;INCLUDES">
+
+<path fill="none" stroke="black" stroke-width="1.4" d="M706.74,-327.32C691.38,-295.06 664.41,-238.42 649.57,-207.27" style=""/>
+<path fill="none" stroke="none" stroke-width="1.4" d="M708.54,-326.46C693.18,-294.2 666.21,-237.56 651.38,-206.41" style=""/>
+<path fill="none" stroke="black" stroke-width="1.4" d="M710.35,-325.6C694.99,-293.34 668.02,-236.7 653.18,-205.55" style=""/>
+<text text-anchor="middle" x="676.71" y="-269.13" font-family="Helvetica,sans-Serif" font-size="9.00" style="">N</text>
+</g>
+<!-- REQUESTS -->
+<g id="node14" class="node" pointer-events="visible" data-name="REQUESTS">
+
+<polygon fill="#fef3c7" stroke="#b45309" stroke-width="1.8" points="324.06,-317.16 270.06,-290.16 324.06,-263.16 378.06,-290.16 324.06,-317.16" style=""/>
+<text text-anchor="middle" x="324.06" y="-287.16" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Requests</text>
+</g>
+<!-- RESERVATION&#45;&gt;REQUESTS -->
+<g id="edge46" class="edge" data-name="RESERVATION-&gt;REQUESTS">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M654.22,-340.59C572.41,-328.09 435.19,-307.13 366.26,-296.61" style=""/>
+<text text-anchor="middle" x="506.99" y="-321.3" font-family="Helvetica,sans-Serif" font-size="9.00" style="">N</text>
+</g>
+<!-- Res_ID -->
+<g id="node35" class="node" pointer-events="visible" data-name="Res_ID">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="914.46" cy="-380.88" rx="30.02" ry="18" style=""/>
+<text text-anchor="start" x="897.51" y="-378.88" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="10.00" style="">Res_ID</text>
+</g>
+<!-- RESERVATION&#45;&gt;Res_ID -->
+<g id="edge32" class="edge" data-name="RESERVATION-&gt;Res_ID">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M785.87,-360.88C819.58,-366.12 858.93,-372.24 885.13,-376.32" style=""/>
+</g>
+<!-- Res_Date -->
+<g id="node36" class="node" pointer-events="visible" data-name="Res_Date">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="943.26" cy="-330.48" rx="36.22" ry="18" style=""/>
+<text text-anchor="middle" x="943.26" y="-327.48" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Res_Date</text>
+</g>
+<!-- RESERVATION&#45;&gt;Res_Date -->
+<g id="edge33" class="edge" data-name="RESERVATION-&gt;Res_Date">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M785.82,-344.7C825.55,-341.11 874.67,-336.67 907.37,-333.72" style=""/>
+</g>
+<!-- Check_In -->
+<g id="node37" class="node" pointer-events="visible" data-name="Check_In">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="914.46" cy="-280.08" rx="35.05" ry="18" style=""/>
+<text text-anchor="middle" x="914.46" y="-277.08" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Check_In</text>
+</g>
+<!-- RESERVATION&#45;&gt;Check_In -->
+<g id="edge34" class="edge" data-name="RESERVATION-&gt;Check_In">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M785.87,-326.75C819.69,-314.48 859.18,-300.14 885.39,-290.63" style=""/>
+</g>
+<!-- Check_Out -->
+<g id="node38" class="node" pointer-events="visible" data-name="Check_Out">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="835.26" cy="-232.56" rx="39.91" ry="18" style=""/>
+<text text-anchor="middle" x="835.26" y="-229.56" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Check_Out</text>
+</g>
+<!-- RESERVATION&#45;&gt;Check_Out -->
+<g id="edge35" class="edge" data-name="RESERVATION-&gt;Check_Out">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M743.93,-326.17C766.34,-303.21 799.26,-269.46 818.85,-249.38" style=""/>
+</g>
+<!-- Reservation_Status -->
+<g id="node39" class="node" pointer-events="visible" data-name="Reservation_Status">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="547.26" cy="-372.24" rx="62.2" ry="18" style=""/>
+<text text-anchor="middle" x="547.26" y="-369.24" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Reservation_Status</text>
+</g>
+<!-- RESERVATION&#45;&gt;Reservation_Status -->
+<g id="edge36" class="edge" data-name="RESERVATION-&gt;Reservation_Status">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M654.24,-358.87C638.02,-360.89 620.78,-363.05 604.98,-365.02" style=""/>
+</g>
+<!-- Total_Amount -->
+<g id="node40" class="node" pointer-events="visible" data-name="Total_Amount">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="496.86" cy="-278.64" rx="47.12" ry="18" style=""/>
+<text text-anchor="middle" x="496.86" y="-275.64" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Total_Amount</text>
+</g>
+<!-- RESERVATION&#45;&gt;Total_Amount -->
+<g id="edge37" class="edge" data-name="RESERVATION-&gt;Total_Amount">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M654.3,-329.43C614.82,-316.69 566.08,-300.97 533.38,-290.42" style=""/>
+</g>
+<!-- Duration -->
+<g id="node41" class="node" pointer-events="visible" data-name="Duration">
+
+<ellipse fill="#f3e8ff" stroke="#7e22ce" stroke-dasharray="5,2" cx="996.54" cy="-236.88" rx="32.2" ry="18" style=""/>
+<text text-anchor="middle" x="996.54" y="-233.88" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Duration</text>
+</g>
+<!-- RESERVATION&#45;&gt;Duration -->
+<g id="edge38" class="edge" data-name="RESERVATION-&gt;Duration">
+
+<path fill="none" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="5,2" d="M779.37,-326.24C838.55,-301.88 926.76,-265.59 970.3,-247.68" style=""/>
+</g>
+<!-- ROOM -->
+<g id="node6" class="node" pointer-events="visible" data-name="ROOM">
+
+<polygon fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2" points="655.16,-101.98 540.16,-101.98 540.16,-54.98 655.16,-54.98 655.16,-101.98" style=""/>
+<text text-anchor="middle" x="597.66" y="-75.48" font-family="Helvetica,sans-Serif" font-size="10.00" style="">ROOM</text>
+</g>
+<!-- Room_No -->
+<g id="node43" class="node" pointer-events="visible" data-name="Room_No">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="410.46" cy="-88.56" rx="38.04" ry="18" style=""/>
+<text text-anchor="start" x="386.85" y="-86.56" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="10.00" style="">Room_No</text>
+</g>
+<!-- ROOM&#45;&gt;Room_No -->
+<g id="edge42" class="edge" data-name="ROOM-&gt;Room_No">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M539.2,-81.63C509.7,-83.22 474.75,-85.1 448.71,-86.5" style=""/>
+</g>
+<!-- Type -->
+<g id="node44" class="node" pointer-events="visible" data-name="Type">
+
+<ellipse fill="#dcfce8" stroke="#15803d" cx="489.66" cy="-18" rx="27" ry="18" style=""/>
+<text text-anchor="middle" x="489.66" y="-15" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Type</text>
+</g>
+<!-- ROOM&#45;&gt;Type -->
+<g id="edge43" class="edge" data-name="ROOM-&gt;Type">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M554.04,-54.05C539.05,-45.66 522.96,-36.65 510.61,-29.73" style=""/>
+</g>
+<!-- Price_Per_Night -->
+<g id="node45" class="node" pointer-events="visible" data-name="Price_Per_Night">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="662.46" cy="-18" rx="53.31" ry="18" style=""/>
+<text text-anchor="middle" x="662.46" y="-15" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Price_Per_Night</text>
+</g>
+<!-- ROOM&#45;&gt;Price_Per_Night -->
+<g id="edge44" class="edge" data-name="ROOM-&gt;Price_Per_Night">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M623.64,-54.23C630.54,-47.79 637.85,-40.97 644.24,-35.01" style=""/>
+</g>
+<!-- Availability_Status -->
+<g id="node46" class="node" pointer-events="visible" data-name="Availability_Status">
+
+<ellipse fill="#f3e8ff" stroke="#7e22ce" stroke-dasharray="5,2" cx="820.86" cy="-78.48" rx="58.34" ry="18" style=""/>
+<text text-anchor="middle" x="820.86" y="-75.48" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Availability_Status</text>
+</g>
+<!-- ROOM&#45;&gt;Availability_Status -->
+<g id="edge45" class="edge" data-name="ROOM-&gt;Availability_Status">
+
+<path fill="none" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="5,2" d="M656.01,-78.48C688.69,-78.48 729.32,-78.48 762.07,-78.48" style=""/>
+</g>
+<!-- SERVICE -->
+<g id="node7" class="node" pointer-events="visible" data-name="SERVICE">
+
+<polygon fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2" points="179.96,-202.78 64.96,-202.78 64.96,-155.78 179.96,-155.78 179.96,-202.78" style=""/>
+<text text-anchor="middle" x="122.46" y="-176.28" font-family="Helvetica,sans-Serif" font-size="10.00" style="">SERVICE</text>
+</g>
+<!-- Service_ID -->
+<g id="node49" class="node" pointer-events="visible" data-name="Service_ID">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="40.38" cy="-101.52" rx="40.26" ry="18" style=""/>
+<text text-anchor="start" x="14.8" y="-99.52" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="10.00" style="">Service_ID</text>
+</g>
+<!-- SERVICE&#45;&gt;Service_ID -->
+<g id="edge50" class="edge" data-name="SERVICE-&gt;Service_ID">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M96.94,-155.1C84.23,-143.07 69.2,-128.82 57.82,-118.05" style=""/>
+</g>
+<!-- Service_Name -->
+<g id="node50" class="node" pointer-events="visible" data-name="Service_Name">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="180.06" cy="-88.56" rx="63.51" ry="18" style=""/>
+<text text-anchor="middle" x="180.06" y="-85.56" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Service_Name (UQ)</text>
+</g>
+<!-- SERVICE&#45;&gt;Service_Name -->
+<g id="edge51" class="edge" data-name="SERVICE-&gt;Service_Name">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M137.89,-154.97C147.56,-139.75 159.8,-120.46 168.6,-106.6" style=""/>
+</g>
+<!-- Cost -->
+<g id="node51" class="node" pointer-events="visible" data-name="Cost">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="290.94" cy="-133.92" rx="27" ry="18" style=""/>
+<text text-anchor="middle" x="290.94" y="-130.92" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Cost</text>
+</g>
+<!-- SERVICE&#45;&gt;Cost -->
+<g id="edge52" class="edge" data-name="SERVICE-&gt;Cost">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M180.91,-163.54C209.8,-155.76 243.18,-146.78 265.52,-140.76" style=""/>
+</g>
+<!-- ISA_PERSON&#45;&gt;EMPLOYEE -->
+<g id="edge8" class="edge" data-name="ISA_PERSON-&gt;EMPLOYEE">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M675.05,-684.13C627.21,-671.77 484.87,-635 403.83,-614.07" style=""/>
+</g>
+<!-- ISA_PERSON&#45;&gt;GUEST -->
+<g id="edge9" class="edge" data-name="ISA_PERSON-&gt;GUEST">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M707.46,-684.13C755.31,-671.77 897.64,-635 978.69,-614.07" style=""/>
+</g>
+<!-- SUPERVISES&#45;&gt;EMPLOYEE -->
+<g id="edge12" class="edge" data-name="SUPERVISES-&gt;EMPLOYEE">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M141.7,-576.8C179.47,-583.92 241.44,-592.51 287.17,-597.18" style=""/>
+<text text-anchor="middle" x="211.19" y="-589.69" font-family="Helvetica,sans-Serif" font-size="9.00" style="">N</text>
+</g>
+<!-- HANDLES&#45;&gt;RESERVATION -->
+<g id="edge26" class="edge" data-name="HANDLES-&gt;RESERVATION">
+
+<path fill="none" stroke="black" stroke-width="1.4" d="M521.48,-460.44C559.15,-439.18 630,-399.18 675.83,-373.31" style=""/>
+<path fill="none" stroke="none" stroke-width="1.4" d="M522.46,-462.19C560.13,-440.92 630.98,-400.93 676.81,-375.05" style=""/>
+<path fill="none" stroke="black" stroke-width="1.4" d="M523.45,-463.93C561.12,-442.66 631.96,-402.67 677.8,-376.79" style=""/>
+<text text-anchor="middle" x="596.39" y="-421.32" font-family="Helvetica,sans-Serif" font-size="9.00" style="">N</text>
+</g>
+<!-- MAKES&#45;&gt;RESERVATION -->
+<g id="edge31" class="edge" data-name="MAKES-&gt;RESERVATION">
+
+<path fill="none" stroke="black" stroke-width="1.4" d="M903.05,-463.4C867.62,-442.02 802.06,-402.46 759.52,-376.79" style=""/>
+<path fill="none" stroke="none" stroke-width="1.4" d="M904.09,-461.69C868.65,-440.31 803.09,-400.75 760.55,-375.07" style=""/>
+<path fill="none" stroke="black" stroke-width="1.4" d="M905.12,-459.98C869.69,-438.6 804.13,-399.04 761.58,-373.36" style=""/>
+<text text-anchor="middle" x="829.82" y="-421.08" font-family="Helvetica,sans-Serif" font-size="9.00" style="">1</text>
+</g>
+<!-- HAS_DEP&#45;&gt;DEPENDENT -->
+<g id="edge18" class="edge" data-name="HAS_DEP-&gt;DEPENDENT">
+
+<path fill="none" stroke="black" stroke-width="1.4" d="M1211.52,-452.81C1230.1,-429.29 1259.23,-392.38 1279.33,-366.92" style=""/>
+<path fill="none" stroke="none" stroke-width="1.4" d="M1213.09,-454.05C1231.67,-430.52 1260.8,-393.62 1280.9,-368.16" style=""/>
+<path fill="none" stroke="black" stroke-width="1.4" d="M1214.66,-455.29C1233.23,-431.76 1262.37,-394.86 1282.47,-369.4" style=""/>
+<text text-anchor="middle" x="1243.75" y="-413.8" font-family="Helvetica,sans-Serif" font-size="9.00" style="">N</text>
+</g>
+<!-- INCLUDES&#45;&gt;ROOM -->
+<g id="edge40" class="edge" data-name="INCLUDES-&gt;ROOM">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M631.59,-161.61C624.5,-144.24 614.74,-120.34 607.51,-102.62" style=""/>
+<text text-anchor="middle" x="616.3" y="-134.82" font-family="Helvetica,sans-Serif" font-size="9.00" style="">N</text>
+</g>
+<!-- REQUESTS&#45;&gt;SERVICE -->
+<g id="edge47" class="edge" data-name="REQUESTS-&gt;SERVICE">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M298.12,-275.89C264.94,-257.64 206.97,-225.76 166.74,-203.63" style=""/>
+<text text-anchor="middle" x="229.18" y="-242.46" font-family="Helvetica,sans-Serif" font-size="9.00" style="">N</text>
+</g>
+<!-- Person_ID -->
+<g id="node15" class="node" pointer-events="visible" data-name="Person_ID">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="468.06" cy="-793.44" rx="39.23" ry="18" style=""/>
+<text text-anchor="start" x="443.33" y="-791.44" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="10.00" style="">Person_ID</text>
+</g>
+<!-- Person_ID&#45;&gt;PERSON -->
+<g id="edge1" class="edge" data-name="Person_ID-&gt;PERSON">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M506.94,-789.68C541.78,-786.31 593.39,-781.31 633.13,-777.46" style=""/>
+</g>
+<!-- Full_Name -->
+<g id="node16" class="node" pointer-events="visible" data-name="Full_Name">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="691.26" cy="-836.64" rx="38.89" ry="18" style=""/>
+<text text-anchor="middle" x="691.26" y="-833.64" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Full_Name</text>
+</g>
+<!-- Full_Name&#45;&gt;PERSON -->
+<g id="edge2" class="edge" data-name="Full_Name-&gt;PERSON">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M691.26,-818.24C691.26,-811.36 691.26,-803.43 691.26,-796.1" style=""/>
+</g>
+<!-- First_Name -->
+<g id="node17" class="node" pointer-events="visible" data-name="First_Name">
+
+<ellipse fill="#dbeafe" stroke="#1d4ed8" cx="540.06" cy="-879.84" rx="40.89" ry="18" style=""/>
+<text text-anchor="middle" x="540.06" y="-876.84" font-family="Helvetica,sans-Serif" font-size="10.00" style="">First_Name</text>
+</g>
+<!-- First_Name&#45;&gt;Full_Name -->
+<g id="edge3" class="edge" data-name="First_Name-&gt;Full_Name">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M574.75,-869.93C599.68,-862.8 633.11,-853.25 657.77,-846.21" style=""/>
+</g>
+<!-- Middle_Name -->
+<g id="node18" class="node" pointer-events="visible" data-name="Middle_Name">
+
+<ellipse fill="#dbeafe" stroke="#1d4ed8" cx="691.26" cy="-884.88" rx="46.94" ry="18" style=""/>
+<text text-anchor="middle" x="691.26" y="-881.88" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Middle_Name</text>
+</g>
+<!-- Middle_Name&#45;&gt;Full_Name -->
+<g id="edge4" class="edge" data-name="Middle_Name-&gt;Full_Name">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M691.26,-866.64C691.26,-862.8 691.26,-858.75 691.26,-854.9" style=""/>
+</g>
+<!-- Last_Name -->
+<g id="node19" class="node" pointer-events="visible" data-name="Last_Name">
+
+<ellipse fill="#dbeafe" stroke="#1d4ed8" cx="842.46" cy="-879.84" rx="40.25" ry="18" style=""/>
+<text text-anchor="middle" x="842.46" y="-876.84" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Last_Name</text>
+</g>
+<!-- Last_Name&#45;&gt;Full_Name -->
+<g id="edge5" class="edge" data-name="Last_Name-&gt;Full_Name">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M808.15,-870.04C783.23,-862.92 749.68,-853.33 724.91,-846.26" style=""/>
+</g>
+<!-- Phone_Numbers -->
+<g id="node20" class="node" pointer-events="visible" data-name="Phone_Numbers">
+
+<ellipse fill="#fef9c3" stroke="#ca8a04" stroke-width="1.6" cx="928.86" cy="-793.44" rx="54.98" ry="18" style=""/>
+<ellipse fill="none" stroke="#ca8a04" stroke-width="1.6" cx="928.86" cy="-793.44" rx="59" ry="22" style=""/>
+<text text-anchor="middle" x="928.86" y="-790.44" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Phone_Numbers</text>
+</g>
+<!-- Phone_Numbers&#45;&gt;PERSON -->
+<g id="edge6" class="edge" data-name="Phone_Numbers-&gt;PERSON">
+
+<path fill="none" stroke="black" stroke-width="1.5" d="M870.95,-789.18C834.13,-785.83 786.6,-781.51 749.66,-778.15" style=""/>
+<path fill="none" stroke="black" stroke-width="1.5" d="M871.13,-787.19C834.32,-783.84 786.78,-779.52 749.84,-776.16" style=""/>
+</g>
+<!-- Hire_Date -->
+<g id="node21" class="node" pointer-events="visible" data-name="Hire_Date">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="208.86" cy="-663.84" rx="36.89" ry="18" style=""/>
+<text text-anchor="middle" x="208.86" y="-660.84" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Hire_Date</text>
+</g>
+<!-- Hire_Date&#45;&gt;EMPLOYEE -->
+<g id="edge10" class="edge" data-name="Hire_Date-&gt;EMPLOYEE">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M235.56,-651.19C252.2,-643.31 274.16,-632.91 294.09,-623.47" style=""/>
+</g>
+<!-- National_ID -->
+<g id="node22" class="node" pointer-events="visible" data-name="National_ID">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="1216.86" cy="-692.64" rx="81.45" ry="18" style=""/>
+<text text-anchor="middle" x="1216.86" y="-689.64" font-family="Helvetica,sans-Serif" font-size="10.00" style="">National_ID (UQ, Optional)</text>
+</g>
+<!-- National_ID&#45;&gt;GUEST -->
+<g id="edge13" class="edge" data-name="National_ID-&gt;GUEST">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M1184.26,-675.69C1156.2,-661.1 1115.36,-639.86 1083.78,-623.44" style=""/>
+</g>
+<!-- Passport_No -->
+<g id="node23" class="node" pointer-events="visible" data-name="Passport_No">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="1339.26" cy="-642.24" rx="84.64" ry="18" style=""/>
+<text text-anchor="middle" x="1339.26" y="-639.24" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Passport_No (UQ, Optional)</text>
+</g>
+<!-- Passport_No&#45;&gt;GUEST -->
+<g id="edge14" class="edge" data-name="Passport_No-&gt;GUEST">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M1268.36,-632.11C1215.64,-624.58 1144.57,-614.43 1095.14,-607.37" style=""/>
+</g>
+<!-- Birth_Date -->
+<g id="node24" class="node" pointer-events="visible" data-name="Birth_Date">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="1231.26" cy="-577.44" rx="38.06" ry="18" style=""/>
+<text text-anchor="middle" x="1231.26" y="-574.44" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Birth_Date</text>
+</g>
+<!-- Birth_Date&#45;&gt;GUEST -->
+<g id="edge15" class="edge" data-name="Birth_Date-&gt;GUEST">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M1193.78,-581.6C1165.86,-584.71 1127.22,-589 1095.27,-592.55" style=""/>
+</g>
+<!-- Action_ID -->
+<g id="node32" class="node" pointer-events="visible" data-name="Action_ID">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="309.66" cy="-488.88" rx="37.87" ry="18" style=""/>
+<text text-anchor="start" x="286.32" y="-486.88" font-family="Helvetica,sans-Serif" font-weight="bold" text-decoration="underline" font-size="10.00" style="">Action_ID</text>
+</g>
+<!-- Action_ID&#45;&gt;HANDLES -->
+<g id="edge27" class="edge" data-name="Action_ID-&gt;HANDLES">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M347.54,-486.4C376.6,-484.5 416.93,-481.87 448.35,-479.81" style=""/>
+</g>
+<!-- Action_Type -->
+<g id="node33" class="node" pointer-events="visible" data-name="Action_Type">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="302.46" cy="-441.36" rx="43.09" ry="18" style=""/>
+<text text-anchor="middle" x="302.46" y="-438.36" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Action_Type</text>
+</g>
+<!-- Action_Type&#45;&gt;HANDLES -->
+<g id="edge28" class="edge" data-name="Action_Type-&gt;HANDLES">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M342.27,-448.58C375.59,-454.63 422.94,-463.22 456.43,-469.3" style=""/>
+</g>
+<!-- Action_Timestamp -->
+<g id="node34" class="node" pointer-events="visible" data-name="Action_Timestamp">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="324.06" cy="-393.84" rx="59.33" ry="18" style=""/>
+<text text-anchor="middle" x="324.06" y="-390.84" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Action_Timestamp</text>
+</g>
+<!-- Action_Timestamp&#45;&gt;HANDLES -->
+<g id="edge29" class="edge" data-name="Action_Timestamp-&gt;HANDLES">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M356.16,-409.22C388.56,-424.75 438.1,-448.49 468.93,-463.26" style=""/>
+</g>
+<!-- Rate_Per_Night -->
+<g id="node42" class="node" pointer-events="visible" data-name="Rate_Per_Night">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="449.34" cy="-184.32" rx="52.32" ry="18" style=""/>
+<text text-anchor="middle" x="449.34" y="-181.32" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Rate_Per_Night</text>
+</g>
+<!-- Rate_Per_Night&#45;&gt;INCLUDES -->
+<g id="edge41" class="edge" data-name="Rate_Per_Night-&gt;INCLUDES">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M501.93,-184.32C528.06,-184.32 559.62,-184.32 586.05,-184.32" style=""/>
+</g>
+<!-- Quantity -->
+<g id="node47" class="node" pointer-events="visible" data-name="Quantity">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="136.86" cy="-330.48" rx="32.03" ry="18" style=""/>
+<text text-anchor="middle" x="136.86" y="-327.48" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Quantity</text>
+</g>
+<!-- Quantity&#45;&gt;REQUESTS -->
+<g id="edge48" class="edge" data-name="Quantity-&gt;REQUESTS">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M166.94,-324C199.18,-317.06 250.47,-306.01 285.62,-298.44" style=""/>
+</g>
+<!-- Unit_Cost_At_Request -->
+<g id="node48" class="node" pointer-events="visible" data-name="Unit_Cost_At_Request">
+
+<ellipse fill="#dcfce7" stroke="#15803d" cx="280.86" cy="-350.64" rx="70.58" ry="18" style=""/>
+<text text-anchor="middle" x="280.86" y="-347.64" font-family="Helvetica,sans-Serif" font-size="10.00" style="">Unit_Cost_At_Request</text>
+</g>
+<!-- Unit_Cost_At_Request&#45;&gt;REQUESTS -->
+<g id="edge49" class="edge" data-name="Unit_Cost_At_Request-&gt;REQUESTS">
+
+<path fill="none" stroke="#1e293b" stroke-width="1.5" d="M293.82,-332.49C298.79,-325.54 304.49,-317.55 309.59,-310.41" style=""/>
+</g>
+</g>
+</svg>

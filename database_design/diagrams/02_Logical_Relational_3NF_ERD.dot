@@ -1,0 +1,141 @@
+
+digraph AlRawabi_Logical_Relational_3NF_ERD {
+    graph [
+        rankdir=LR,
+        splines=ortho,
+        nodesep=0.6,
+        ranksep=0.95,
+        bgcolor="#F8FAFC",
+        fontname="Helvetica",
+        label="Al-Rawabi Hotel Reservation System — Logical Relational Schema (3NF Crow's Foot ERD)",
+        labelloc=t,
+        fontsize=18,
+        fontcolor="#0F172A"
+    ];
+    node [shape=plain, fontname="Helvetica", fontsize=10];
+    edge [fontname="Helvetica", fontsize=9, color="#1E293B", penwidth=1.4];
+
+    PERSON [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="3" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>PERSON</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK</B></FONT></TD><TD ALIGN="LEFT"><B>Person_ID</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">First_Name</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Middle_Name</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR NULL</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Last_Name</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    PERSON_PHONE [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="3" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>PERSON_PHONE</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Person_ID</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK</B></FONT></TD><TD ALIGN="LEFT"><B>Phone_Number</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    EMPLOYEE [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="3" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>EMPLOYEE</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Person_ID</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Hire_Date</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">DATE NULL</FONT></TD></TR>
+            <TR><TD><FONT COLOR="#1D4ED8"><B>FK</B></FONT></TD><TD ALIGN="LEFT">Supervisor_ID</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT NULL</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    GUEST [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="3" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>GUEST</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Person_ID</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD><FONT COLOR="#15803D"><B>UQ</B></FONT></TD><TD ALIGN="LEFT">National_ID</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR NULL</FONT></TD></TR>
+            <TR><TD><FONT COLOR="#15803D"><B>UQ</B></FONT></TD><TD ALIGN="LEFT">Passport_No</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR NULL</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Birth_Date</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">DATE</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    DEPENDENT [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="3" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>DEPENDENT</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK</B></FONT></TD><TD ALIGN="LEFT"><B>Dependent_ID</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD><FONT COLOR="#1D4ED8"><B>FK</B></FONT></TD><TD ALIGN="LEFT">Guest_ID</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Dependent_Name</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Relationship</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Gender</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Birth_Date</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">DATE</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    RESERVATION_STAFF [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="3" BGCOLOR="#7C2D12"><FONT COLOR="#FFFFFF"><B>RESERVATION_STAFF</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK</B></FONT></TD><TD ALIGN="LEFT"><B>Action_ID</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD><FONT COLOR="#1D4ED8"><B>FK</B></FONT></TD><TD ALIGN="LEFT">Res_ID</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD><FONT COLOR="#1D4ED8"><B>FK</B></FONT></TD><TD ALIGN="LEFT">Employee_ID</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Action_Type</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Action_Timestamp</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">DATETIME</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    RESERVATION [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="3" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>RESERVATION</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK</B></FONT></TD><TD ALIGN="LEFT"><B>Res_ID</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD><FONT COLOR="#1D4ED8"><B>FK</B></FONT></TD><TD ALIGN="LEFT">Guest_ID</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Res_Date</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">DATE</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Check_In</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">DATE</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Check_Out</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">DATE</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Reservation_Status</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Total_Amount</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">DECIMAL</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    RESERVATION_ROOM [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="3" BGCOLOR="#7C2D12"><FONT COLOR="#FFFFFF"><B>RESERVATION_ROOM</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Res_ID</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Room_No</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Rate_Per_Night</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">DECIMAL</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    ROOM [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="3" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>ROOM</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK</B></FONT></TD><TD ALIGN="LEFT"><B>Room_No</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Type</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Price_Per_Night</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">DECIMAL</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    RESERVATION_SERVICE [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="3" BGCOLOR="#7C2D12"><FONT COLOR="#FFFFFF"><B>RESERVATION_SERVICE</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Res_ID</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Service_ID</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Quantity</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Unit_Cost_At_Request</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">DECIMAL</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    SERVICE [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="3" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>SERVICE</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK</B></FONT></TD><TD ALIGN="LEFT"><B>Service_ID</B></TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">INT</FONT></TD></TR>
+            <TR><TD><FONT COLOR="#15803D"><B>UQ</B></FONT></TD><TD ALIGN="LEFT">Service_Name</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">VARCHAR</FONT></TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Cost</TD><TD ALIGN="RIGHT"><FONT COLOR="#64748B">DECIMAL</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    // Relationships
+    PERSON -> PERSON_PHONE [dir=both, arrowtail=tee, arrowhead=crowtee];
+    PERSON -> EMPLOYEE [dir=both, arrowtail=tee, arrowhead=teeodot, label=" ISA"];
+    PERSON -> GUEST [dir=both, arrowtail=tee, arrowhead=teeodot, label=" ISA"];
+    EMPLOYEE -> EMPLOYEE [dir=both, arrowtail=crowodot, arrowhead=teeodot, label=" Supervises"];
+    EMPLOYEE -> RESERVATION_STAFF [dir=both, arrowtail=tee, arrowhead=crowodot];
+    RESERVATION -> RESERVATION_STAFF [dir=both, arrowtail=tee, arrowhead=crowtee];
+    GUEST -> RESERVATION [dir=both, arrowtail=tee, arrowhead=crowtee];
+    GUEST -> DEPENDENT [dir=both, arrowtail=tee, arrowhead=crowodot];
+    RESERVATION -> RESERVATION_ROOM [dir=both, arrowtail=tee, arrowhead=crowtee];
+    ROOM -> RESERVATION_ROOM [dir=both, arrowtail=tee, arrowhead=crowodot];
+    RESERVATION -> RESERVATION_SERVICE [dir=both, arrowtail=tee, arrowhead=crowodot];
+    SERVICE -> RESERVATION_SERVICE [dir=both, arrowtail=tee, arrowhead=crowodot];
+}

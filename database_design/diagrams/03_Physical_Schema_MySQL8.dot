@@ -1,0 +1,151 @@
+digraph AlRawabi_Physical_Schema_MySQL8 {
+    graph [
+        rankdir=LR,
+        splines=ortho,
+        nodesep=0.55,
+        ranksep=0.95,
+        bgcolor="#F8FAFC",
+        fontname="Helvetica",
+        label="Al-Rawabi Hotel Reservation System — Physical Database Schema (MySQL 8.0 / InnoDB)",
+        labelloc=t,
+        fontsize=18,
+        fontcolor="#0F172A"
+    ];
+    node [shape=plain, fontname="Helvetica", fontsize=9.5];
+    edge [fontname="Helvetica", fontsize=8.5, color="#1E293B", penwidth=1.4];
+
+    Person [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="4" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>Person (InnoDB)</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, AI</B></FONT></TD><TD ALIGN="LEFT"><B>Person_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">First_Name</TD><TD ALIGN="RIGHT">VARCHAR(100)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Middle_Name</TD><TD ALIGN="RIGHT">VARCHAR(100)</TD><TD ALIGN="RIGHT">NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Last_Name</TD><TD ALIGN="RIGHT">VARCHAR(100)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+        </TABLE>
+    >];
+
+    Person_Phone [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="4" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>Person_Phone (InnoDB)</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK1, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Person_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK2</B></FONT></TD><TD ALIGN="LEFT"><B>Phone_Number</B></TD><TD ALIGN="RIGHT">VARCHAR(32)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+        </TABLE>
+    >];
+
+    Employee [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="4" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>Employee (InnoDB)</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Person_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Hire_Date</TD><TD ALIGN="RIGHT">DATE</TD><TD ALIGN="RIGHT">NULL</TD></TR>
+            <TR><TD><FONT COLOR="#1D4ED8"><B>FK, IDX</B></FONT></TD><TD ALIGN="LEFT">Supervisor_ID</TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NULL</TD></TR>
+            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">CHECK (Supervisor_ID &lt;&gt; Person_ID)</FONT></TD></TR>
+        </TABLE>
+    >];
+
+Guest [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="4" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>Guest (InnoDB)</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Person_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#15803D"><B>UQ</B></FONT></TD><TD ALIGN="LEFT">National_ID</TD><TD ALIGN="RIGHT">VARCHAR(100)</TD><TD ALIGN="RIGHT">NULL</TD></TR>
+            <TR><TD><FONT COLOR="#15803D"><B>UQ</B></FONT></TD><TD ALIGN="LEFT">Passport_No</TD><TD ALIGN="RIGHT">VARCHAR(100)</TD><TD ALIGN="RIGHT">NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Birth_Date</TD><TD ALIGN="RIGHT">DATE</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">UNIQUE (National_ID) | UNIQUE (Passport_No) | CHECK (National_ID IS NOT NULL OR Passport_No IS NOT NULL)</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    Dependent [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="4" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>Dependent (InnoDB)</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, AI</B></FONT></TD><TD ALIGN="LEFT"><B>Dependent_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#1D4ED8"><B>FK, IDX</B></FONT></TD><TD ALIGN="LEFT">Guest_ID</TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Dependent_Name</TD><TD ALIGN="RIGHT">VARCHAR(200)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Relationship</TD><TD ALIGN="RIGHT">VARCHAR(60)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Gender</TD><TD ALIGN="RIGHT">VARCHAR(30)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Birth_Date</TD><TD ALIGN="RIGHT">DATE</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">KEY ix_dependent_guest (Guest_ID)</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    Reservation_Staff [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="4" BGCOLOR="#7C2D12"><FONT COLOR="#FFFFFF"><B>Reservation_Staff (InnoDB)</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, AI</B></FONT></TD><TD ALIGN="LEFT"><B>Action_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#1D4ED8"><B>FK, IDX</B></FONT></TD><TD ALIGN="LEFT">Res_ID</TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#1D4ED8"><B>FK, IDX</B></FONT></TD><TD ALIGN="LEFT">Employee_ID</TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Action_Type</TD><TD ALIGN="RIGHT">VARCHAR(40)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Action_Timestamp</TD><TD ALIGN="RIGHT">DATETIME</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">KEY ix_staff_res (Res_ID) | KEY ix_staff_emp (Employee_ID)</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    Reservation [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="4" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>Reservation (InnoDB)</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, AI</B></FONT></TD><TD ALIGN="LEFT"><B>Res_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#1D4ED8"><B>FK, IDX</B></FONT></TD><TD ALIGN="LEFT">Guest_ID</TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Res_Date</TD><TD ALIGN="RIGHT">DATE</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#15803D"><B>IDX1</B></FONT></TD><TD ALIGN="LEFT">Check_In</TD><TD ALIGN="RIGHT">DATE</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#15803D"><B>IDX2</B></FONT></TD><TD ALIGN="LEFT">Check_Out</TD><TD ALIGN="RIGHT">DATE</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Reservation_Status</TD><TD ALIGN="RIGHT">VARCHAR(20)</TD><TD ALIGN="RIGHT">NOT NULL DEFAULT 'Pending'</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Total_Amount</TD><TD ALIGN="RIGHT">DECIMAL(10,2)</TD><TD ALIGN="RIGHT">NOT NULL DEFAULT 0.00</TD></TR>
+<TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">CHECK (Res_Date &lt;= Check_In) | CHECK (Check_Out &gt; Check_In) | CHECK (Reservation_Status IN ('Pending','Confirmed','Cancelled','Completed')) | CHECK (Total_Amount &gt;= 0)</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    Reservation_Room [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="4" BGCOLOR="#7C2D12"><FONT COLOR="#FFFFFF"><B>Reservation_Room (InnoDB)</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK1, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Res_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK2, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Room_No</B></TD><TD ALIGN="RIGHT">VARCHAR(20)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Rate_Per_Night</TD><TD ALIGN="RIGHT">DECIMAL(10,2)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">CHECK (Rate_Per_Night &gt;= 0)</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    Room [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="4" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>Room (InnoDB)</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK</B></FONT></TD><TD ALIGN="LEFT"><B>Room_No</B></TD><TD ALIGN="RIGHT">VARCHAR(20)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Type</TD><TD ALIGN="RIGHT">VARCHAR(30)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Price_Per_Night</TD><TD ALIGN="RIGHT">DECIMAL(10,2)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">CHECK (Type IN ('Single','Double','Suite')) | CHECK (Price_Per_Night &gt;= 0)</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    Reservation_Service [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="4" BGCOLOR="#7C2D12"><FONT COLOR="#FFFFFF"><B>Reservation_Service (InnoDB)</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK1, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Res_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK2, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Service_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Quantity</TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Unit_Cost_At_Request</TD><TD ALIGN="RIGHT">DECIMAL(10,2)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">CHECK (Quantity &gt; 0) | CHECK (Unit_Cost_At_Request &gt;= 0)</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    Service [label=<
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+            <TR><TD COLSPAN="4" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>Service (InnoDB)</B></FONT></TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, AI</B></FONT></TD><TD ALIGN="LEFT"><B>Service_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#15803D"><B>UQ</B></FONT></TD><TD ALIGN="LEFT">Service_Name</TD><TD ALIGN="RIGHT">VARCHAR(120)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD></TD><TD ALIGN="LEFT">Cost</TD><TD ALIGN="RIGHT">DECIMAL(10,2)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">UNIQUE KEY uq_service_name | CHECK (Cost &gt;= 0)</FONT></TD></TR>
+        </TABLE>
+    >];
+
+    // Pure Crow's Foot Edges with Referential Integrity Actions Only
+    Person -> Person_Phone [dir=both, arrowtail=tee, arrowhead=crowtee, label=" ON DELETE CASCADE"];
+    Person -> Employee [dir=both, arrowtail=tee, arrowhead=teeodot, label=" ON DELETE CASCADE"];
+    Person -> Guest [dir=both, arrowtail=tee, arrowhead=teeodot, label=" ON DELETE CASCADE"];
+    Employee -> Employee [dir=both, arrowtail=crowodot, arrowhead=teeodot, label=" ON DELETE SET NULL"];
+    Employee -> Reservation_Staff [dir=both, arrowtail=tee, arrowhead=crowodot, label=" ON DELETE RESTRICT"];
+    Reservation -> Reservation_Staff [dir=both, arrowtail=tee, arrowhead=crowtee, label=" ON DELETE CASCADE"];
+    Guest -> Reservation [dir=both, arrowtail=tee, arrowhead=crowtee, label=" ON DELETE RESTRICT"];
+    Guest -> Dependent [dir=both, arrowtail=tee, arrowhead=crowodot, label=" ON DELETE CASCADE"];
+    Reservation -> Reservation_Room [dir=both, arrowtail=tee, arrowhead=crowtee, label=" ON DELETE CASCADE"];
+    Room -> Reservation_Room [dir=both, arrowtail=tee, arrowhead=crowodot, label=" ON DELETE RESTRICT"];
+    Reservation -> Reservation_Service [dir=both, arrowtail=tee, arrowhead=crowodot, label=" ON DELETE CASCADE"];
+    Service -> Reservation_Service [dir=both, arrowtail=tee, arrowhead=crowodot, label=" ON DELETE RESTRICT"];
+
+
+}

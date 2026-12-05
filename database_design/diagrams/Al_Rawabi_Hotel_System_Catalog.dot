@@ -1,0 +1,228 @@
+digraph Database_System_Catalog_Al_Rawabi_Hotel {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad="0.3",
+        nodesep="0.35",
+        ranksep="0.55",
+        fontname="Arial",
+        label="AL-RAWABI HOTEL RESERVATION SYSTEM\nDATABASE SYSTEM CATALOG",
+        labelloc="t",
+        fontsize=22,
+        fontcolor="#0F172A"
+    ];
+
+    node [
+        shape=plain,
+        fontname="Arial",
+        fontsize=10
+    ];
+
+    edge [
+        fontname="Arial",
+        fontsize=9,
+        color="#64748B",
+        arrowsize=0.7
+    ];
+
+    /* =========================
+       TABLES CATALOG
+    ========================= */
+
+    TABLES_CATALOG [
+        label=<
+        <table border="1" cellborder="1" cellspacing="0" cellpadding="7" color="#CBD5E1">
+            <tr>
+                <td colspan="3" bgcolor="#1E3A8A">
+                    <font color="white"><b>TABLES CATALOG</b></font>
+                </td>
+            </tr>
+            <tr bgcolor="#DBEAFE">
+                <td><b>Table Name</b></td>
+                <td><b>Table Type</b></td>
+                <td><b>Description</b></td>
+            </tr>
+            <tr><td align="left"><b>PERSON</b></td><td>Supertype</td><td align="left">Stores common personal information</td></tr>
+            <tr><td align="left"><b>EMPLOYEE</b></td><td>Subtype</td><td align="left">Stores employee-specific information</td></tr>
+            <tr><td align="left"><b>GUEST</b></td><td>Subtype</td><td align="left">Stores guest-specific information</td></tr>
+            <tr><td align="left"><b>PERSON_PHONE</b></td><td>Multivalued Attribute</td><td align="left">Stores 1..N phone numbers per person</td></tr>
+            <tr><td align="left"><b>DEPENDENT</b></td><td>Dependent Entity</td><td align="left">Dependent records linked to GUEST through Guest_ID; identified by Dependent_ID</td></tr>
+            <tr><td align="left"><b>ROOM</b></td><td>Regular Entity</td><td align="left">Stores hotel room information</td></tr>
+            <tr><td align="left"><b>RESERVATION</b></td><td>Regular Entity</td><td align="left">Stores guest reservation details</td></tr>
+            <tr><td align="left"><b>RESERVATION_STAFF</b></td><td>Associative Entity</td><td align="left">Records employee actions on reservations</td></tr>
+            <tr><td align="left"><b>RESERVATION_ROOM</b></td><td>Associative Entity</td><td align="left">Connects reservations with rooms and historical room rates</td></tr>
+            <tr><td align="left"><b>SERVICE</b></td><td>Regular Entity</td><td align="left">Stores available hotel services</td></tr>
+            <tr><td align="left"><b>RESERVATION_SERVICE</b></td><td>Associative Entity</td><td align="left">Stores requested services and their historical costs</td></tr>
+        </table>
+        >
+    ];
+
+    /* =========================
+       COLUMNS CATALOG
+    ========================= */
+
+    COLUMNS_CATALOG [
+        label=<
+        <table border="1" cellborder="1" cellspacing="0" cellpadding="5" color="#CBD5E1">
+            <tr>
+                <td colspan="6" bgcolor="#1E3A8A">
+                    <font color="white"><b>COLUMNS CATALOG</b></font>
+                </td>
+            </tr>
+            <tr bgcolor="#DBEAFE">
+                <td><b>Table</b></td>
+                <td><b>Column</b></td>
+                <td><b>Data Type</b></td>
+                <td><b>Key / Constraint</b></td>
+                <td><b>Nullability</b></td>
+                <td><b>Description</b></td>
+            </tr>
+
+            <!-- PERSON -->
+            <tr bgcolor="#F8FAFC"><td align="left"><b>PERSON</b></td><td><b>Person_ID</b></td><td>INT UNSIGNED</td><td><font color="#B91C1C">PK, AUTO_INCREMENT</font></td><td>NOT NULL</td><td align="left">Unique person identifier</td></tr>
+            <tr><td align="left"><b>PERSON</b></td><td>First_Name</td><td>VARCHAR(100)</td><td>—</td><td>NOT NULL</td><td align="left">First name</td></tr>
+            <tr bgcolor="#F8FAFC"><td align="left"><b>PERSON</b></td><td>Middle_Name</td><td>VARCHAR(100)</td><td>—</td><td>NULL</td><td align="left">Optional middle name</td></tr>
+            <tr><td align="left"><b>PERSON</b></td><td>Last_Name</td><td>VARCHAR(100)</td><td>—</td><td>NOT NULL</td><td align="left">Last name</td></tr>
+
+            <!-- EMPLOYEE -->
+            <tr bgcolor="#F8FAFC"><td align="left"><b>EMPLOYEE</b></td><td><b>Person_ID</b></td><td>INT UNSIGNED</td><td><font color="#B91C1C">PK</font>, <font color="#1D4ED8">FK -&gt; PERSON(Person_ID)</font></td><td>NOT NULL</td><td align="left">Employee identifier inherited from PERSON</td></tr>
+            <tr><td align="left"><b>EMPLOYEE</b></td><td>Hire_Date</td><td>DATE</td><td>—</td><td>NULL</td><td align="left">Employee hiring date</td></tr>
+            <tr bgcolor="#F8FAFC"><td align="left"><b>EMPLOYEE</b></td><td>Supervisor_ID</td><td>INT UNSIGNED</td><td><font color="#1D4ED8">FK -&gt; EMPLOYEE(Person_ID)</font></td><td>NULL</td><td align="left">Optional direct supervisor</td></tr>
+
+            <!-- GUEST -->
+            <tr><td align="left"><b>GUEST</b></td><td><b>Person_ID</b></td><td>INT UNSIGNED</td><td><font color="#B91C1C">PK</font>, <font color="#1D4ED8">FK -&gt; PERSON(Person_ID)</font></td><td>NOT NULL</td><td align="left">Guest identifier inherited from PERSON</td></tr>
+            <tr bgcolor="#F8FAFC"><td align="left"><b>GUEST</b></td><td>National_ID</td><td>VARCHAR(100)</td><td>UNIQUE</td><td>NULL</td><td align="left">Optional national identification number</td></tr>
+            <tr><td align="left"><b>GUEST</b></td><td>Passport_No</td><td>VARCHAR(100)</td><td>UNIQUE</td><td>NULL</td><td align="left">Optional passport number</td></tr>
+            <tr bgcolor="#F8FAFC"><td align="left"><b>GUEST</b></td><td>Birth_Date</td><td>DATE</td><td>—</td><td>NOT NULL</td><td align="left">Guest date of birth</td></tr>
+
+            <!-- PERSON_PHONE -->
+            <tr><td align="left"><b>PERSON_PHONE</b></td><td><b>Person_ID</b></td><td>INT UNSIGNED</td><td><font color="#B91C1C">PK (Composite)</font>, <font color="#1D4ED8">FK -&gt; PERSON(Person_ID)</font></td><td>NOT NULL</td><td align="left">Associated person identifier</td></tr>
+            <tr bgcolor="#F8FAFC"><td align="left"><b>PERSON_PHONE</b></td><td><b>Phone_Number</b></td><td>VARCHAR(32)</td><td><font color="#B91C1C">PK (Composite)</font></td><td>NOT NULL</td><td align="left">Person phone number</td></tr>
+
+            <!-- DEPENDENT -->
+            <tr bgcolor="#FEF9C3"><td align="left"><b>DEPENDENT</b></td><td><b>Dependent_ID</b></td><td>INT UNSIGNED</td><td><font color="#B91C1C">PK, AUTO_INCREMENT</font></td><td>NOT NULL</td><td align="left">Unique dependent identifier</td></tr>
+            <tr><td align="left"><b>DEPENDENT</b></td><td><b>Guest_ID</b></td><td>INT UNSIGNED</td><td><font color="#1D4ED8">FK -&gt; GUEST(Person_ID)</font></td><td>NOT NULL</td><td align="left">Owning guest identifier</td></tr>
+            <tr bgcolor="#FEF9C3"><td align="left"><b>DEPENDENT</b></td><td>Dependent_Name</td><td>VARCHAR(200)</td><td>—</td><td>NOT NULL</td><td align="left">Full name of dependent</td></tr>
+            <tr><td align="left"><b>DEPENDENT</b></td><td>Relationship</td><td>VARCHAR(60)</td><td>—</td><td>NOT NULL</td><td align="left">Relation to guest</td></tr>
+            <tr bgcolor="#FEF9C3"><td align="left"><b>DEPENDENT</b></td><td>Gender</td><td>VARCHAR(30)</td><td>—</td><td>NOT NULL</td><td align="left">Gender of dependent</td></tr>
+            <tr><td align="left"><b>DEPENDENT</b></td><td>Birth_Date</td><td>DATE</td><td>—</td><td>NOT NULL</td><td align="left">Date of birth</td></tr>
+
+            <!-- ROOM -->
+            <tr bgcolor="#F8FAFC"><td align="left"><b>ROOM</b></td><td><b>Room_No</b></td><td>VARCHAR(20)</td><td><font color="#B91C1C">PK</font></td><td>NOT NULL</td><td align="left">Unique room number</td></tr>
+            <tr><td align="left"><b>ROOM</b></td><td>Type</td><td>VARCHAR(30)</td><td>CHECK (Single, Double, Suite)</td><td>NOT NULL</td><td align="left">Room category</td></tr>
+            <tr bgcolor="#F8FAFC"><td align="left"><b>ROOM</b></td><td>Price_Per_Night</td><td>DECIMAL(10,2)</td><td>CHECK (Price_Per_Night &gt;= 0)</td><td>NOT NULL</td><td align="left">Current room price per night</td></tr>
+
+            <!-- RESERVATION -->
+            <tr><td align="left"><b>RESERVATION</b></td><td><b>Res_ID</b></td><td>INT UNSIGNED</td><td><font color="#B91C1C">PK, AUTO_INCREMENT</font></td><td>NOT NULL</td><td align="left">Unique reservation identifier</td></tr>
+            <tr bgcolor="#F8FAFC"><td align="left"><b>RESERVATION</b></td><td>Guest_ID</td><td>INT UNSIGNED</td><td><font color="#1D4ED8">FK -&gt; GUEST(Person_ID)</font></td><td>NOT NULL</td><td align="left">Guest who made reservation</td></tr>
+            <tr><td align="left"><b>RESERVATION</b></td><td>Res_Date</td><td>DATE</td><td>CHECK (Res_Date &lt;= Check_In)</td><td>NOT NULL</td><td align="left">Reservation creation date</td></tr>
+            <tr bgcolor="#F8FAFC"><td align="left"><b>RESERVATION</b></td><td>Check_In</td><td>DATE</td><td>—</td><td>NOT NULL</td><td align="left">Stay start date</td></tr>
+            <tr><td align="left"><b>RESERVATION</b></td><td>Check_Out</td><td>DATE</td><td>CHECK (Check_Out &gt; Check_In)</td><td>NOT NULL</td><td align="left">Stay end date</td></tr>
+            <tr bgcolor="#F8FAFC"><td align="left"><b>RESERVATION</b></td><td>Reservation_Status</td><td>VARCHAR(20)</td><td>CHECK (Reservation_Status IN ('Pending','Confirmed','Cancelled','Completed'))</td><td>NOT NULL; DEFAULT 'Pending'</td><td align="left">Current reservation lifecycle status</td></tr>
+            <tr><td align="left"><b>RESERVATION</b></td><td>Total_Amount</td><td>DECIMAL(10,2)</td><td>CHECK (Total_Amount &gt;= 0)</td><td>NOT NULL; DEFAULT 0.00</td><td align="left">Stored calculated subtotal; maintained by the application</td></tr>
+
+            <!-- RESERVATION_STAFF -->
+            <tr bgcolor="#FEF9C3"><td align="left"><b>RESERVATION_STAFF</b></td><td><b>Action_ID</b></td><td>INT UNSIGNED</td><td><font color="#B91C1C">PK, AUTO_INCREMENT</font></td><td>NOT NULL</td><td align="left">Unique staff action identifier</td></tr>
+            <tr><td align="left"><b>RESERVATION_STAFF</b></td><td>Res_ID</td><td>INT UNSIGNED</td><td><font color="#1D4ED8">FK -&gt; RESERVATION(Res_ID)</font></td><td>NOT NULL</td><td align="left">Handled reservation identifier</td></tr>
+            <tr bgcolor="#FEF9C3"><td align="left"><b>RESERVATION_STAFF</b></td><td>Employee_ID</td><td>INT UNSIGNED</td><td><font color="#1D4ED8">FK -&gt; EMPLOYEE(Person_ID)</font></td><td>NOT NULL</td><td align="left">Employee performing action</td></tr>
+            <tr><td align="left"><b>RESERVATION_STAFF</b></td><td>Action_Type</td><td>VARCHAR(40)</td><td>—</td><td>NOT NULL</td><td align="left">Type of staff action on reservation</td></tr>
+            <tr bgcolor="#FEF9C3"><td align="left"><b>RESERVATION_STAFF</b></td><td>Action_Timestamp</td><td>DATETIME</td><td>—</td><td>NOT NULL</td><td align="left">Timestamp of staff action</td></tr>
+
+            <!-- RESERVATION_ROOM -->
+            <tr><td align="left"><b>RESERVATION_ROOM</b></td><td><b>Res_ID</b></td><td>INT UNSIGNED</td><td><font color="#B91C1C">PK (Composite)</font>, <font color="#1D4ED8">FK -&gt; RESERVATION(Res_ID)</font></td><td>NOT NULL</td><td align="left">Reservation identifier</td></tr>
+            <tr bgcolor="#F8FAFC"><td align="left"><b>RESERVATION_ROOM</b></td><td><b>Room_No</b></td><td>VARCHAR(20)</td><td><font color="#B91C1C">PK (Composite)</font>, <font color="#1D4ED8">FK -&gt; ROOM(Room_No)</font></td><td>NOT NULL</td><td align="left">Assigned room number</td></tr>
+            <tr><td align="left"><b>RESERVATION_ROOM</b></td><td>Rate_Per_Night</td><td>DECIMAL(10,2)</td><td>CHECK (Rate_Per_Night &gt;= 0)</td><td>NOT NULL</td><td align="left">Historical room rate at reservation time</td></tr>
+
+            <!-- SERVICE -->
+            <tr bgcolor="#F8FAFC"><td align="left"><b>SERVICE</b></td><td><b>Service_ID</b></td><td>INT UNSIGNED</td><td><font color="#B91C1C">PK, AUTO_INCREMENT</font></td><td>NOT NULL</td><td align="left">Unique service identifier</td></tr>
+            <tr><td align="left"><b>SERVICE</b></td><td>Service_Name</td><td>VARCHAR(120)</td><td>UNIQUE</td><td>NOT NULL</td><td align="left">Unique service name</td></tr>
+            <tr bgcolor="#F8FAFC"><td align="left"><b>SERVICE</b></td><td>Cost</td><td>DECIMAL(10,2)</td><td>CHECK (Cost &gt;= 0)</td><td>NOT NULL</td><td align="left">Current service cost</td></tr>
+
+            <!-- RESERVATION_SERVICE -->
+            <tr><td align="left"><b>RESERVATION_SERVICE</b></td><td><b>Res_ID</b></td><td>INT UNSIGNED</td><td><font color="#B91C1C">PK (Composite)</font>, <font color="#1D4ED8">FK -&gt; RESERVATION(Res_ID)</font></td><td>NOT NULL</td><td align="left">Reservation identifier</td></tr>
+            <tr bgcolor="#F8FAFC"><td align="left"><b>RESERVATION_SERVICE</b></td><td><b>Service_ID</b></td><td>INT UNSIGNED</td><td><font color="#B91C1C">PK (Composite)</font>, <font color="#1D4ED8">FK -&gt; SERVICE(Service_ID)</font></td><td>NOT NULL</td><td align="left">Requested service identifier</td></tr>
+            <tr><td align="left"><b>RESERVATION_SERVICE</b></td><td>Quantity</td><td>INT UNSIGNED</td><td>CHECK (Quantity &gt; 0)</td><td>NOT NULL</td><td align="left">Requested service quantity</td></tr>
+            <tr bgcolor="#F8FAFC"><td align="left"><b>RESERVATION_SERVICE</b></td><td>Unit_Cost_At_Request</td><td>DECIMAL(10,2)</td><td>CHECK (Unit_Cost_At_Request &gt;= 0)</td><td>NOT NULL</td><td align="left">Historical service unit cost at request time</td></tr>
+        </table>
+        >
+    ];
+
+    /* =========================
+       RELATIONSHIPS CATALOG
+    ========================= */
+
+    RELATIONSHIPS_CATALOG [
+        label=<
+        <table border="1" cellborder="1" cellspacing="0" cellpadding="6" color="#CBD5E1">
+            <tr>
+                <td colspan="5" bgcolor="#1E3A8A">
+                    <font color="white"><b>RELATIONSHIPS CATALOG</b></font>
+                </td>
+            </tr>
+            <tr bgcolor="#DBEAFE">
+                <td><b>Relationship</b></td>
+                <td><b>Parent Table</b></td>
+                <td><b>Child Table</b></td>
+                <td><b>Cardinality</b></td>
+                <td><b>Implementation</b></td>
+            </tr>
+            <tr><td>PERSON - EMPLOYEE</td><td>PERSON</td><td>EMPLOYEE</td><td>ISA</td><td>PK/FK</td></tr>
+            <tr bgcolor="#F8FAFC"><td>PERSON - GUEST</td><td>PERSON</td><td>GUEST</td><td>ISA</td><td>PK/FK</td></tr>
+            <tr><td>PERSON - PERSON_PHONE</td><td>PERSON</td><td>PERSON_PHONE</td><td>1 : 1..N</td><td>FK</td></tr>
+            <tr bgcolor="#F8FAFC"><td>GUEST - DEPENDENT</td><td>GUEST</td><td>DEPENDENT</td><td>1 : 0..N</td><td>FK, ON DELETE CASCADE</td></tr>
+            <tr><td>EMPLOYEE - EMPLOYEE</td><td>EMPLOYEE</td><td>EMPLOYEE</td><td>1 : 0..N</td><td>Self-referencing FK</td></tr>
+            <tr bgcolor="#F8FAFC"><td>GUEST - RESERVATION</td><td>GUEST</td><td>RESERVATION</td><td>1 : 1..N</td><td>FK</td></tr>
+            <tr><td>EMPLOYEE - RESERVATION_STAFF</td><td>EMPLOYEE</td><td>RESERVATION_STAFF</td><td>1 : 0..N</td><td>FK</td></tr>
+            <tr bgcolor="#F8FAFC"><td>RESERVATION - RESERVATION_STAFF</td><td>RESERVATION</td><td>RESERVATION_STAFF</td><td>1 : 1..N</td><td>FK</td></tr>
+            <tr><td>RESERVATION - RESERVATION_ROOM</td><td>RESERVATION</td><td>RESERVATION_ROOM</td><td>1 : 1..N</td><td>FK</td></tr>
+            <tr bgcolor="#F8FAFC"><td>ROOM - RESERVATION_ROOM</td><td>ROOM</td><td>RESERVATION_ROOM</td><td>1 : 0..N</td><td>FK</td></tr>
+            <tr><td>RESERVATION - RESERVATION_SERVICE</td><td>RESERVATION</td><td>RESERVATION_SERVICE</td><td>1 : 0..N</td><td>FK</td></tr>
+            <tr bgcolor="#F8FAFC"><td>SERVICE - RESERVATION_SERVICE</td><td>SERVICE</td><td>RESERVATION_SERVICE</td><td>1 : 0..N</td><td>FK</td></tr>
+        </table>
+        >
+    ];
+
+    /* =========================
+       CONSTRAINTS CATALOG
+    ========================= */
+
+    CONSTRAINTS_CATALOG [
+        label=<
+        <table border="1" cellborder="1" cellspacing="0" cellpadding="6" color="#CBD5E1">
+            <tr>
+                <td colspan="3" bgcolor="#1E3A8A">
+                    <font color="white"><b>CONSTRAINTS CATALOG</b></font>
+                </td>
+            </tr>
+            <tr bgcolor="#DBEAFE">
+                <td><b>Constraint</b></td>
+                <td><b>Table</b></td>
+                <td><b>Rule</b></td>
+            </tr>
+            <tr><td>Primary Key</td><td>All Tables</td><td>Each table has a unique primary key</td></tr>
+            <tr bgcolor="#F8FAFC"><td>Foreign Key</td><td>Related Tables</td><td>Maintains referential integrity</td></tr>
+            <tr><td>Guest Identification</td><td>GUEST</td><td>At least one of National_ID or Passport_No must be provided</td></tr>
+            <tr bgcolor="#F8FAFC"><td>Unique Identification</td><td>GUEST</td><td>Each provided National_ID and Passport_No must be unique</td></tr>
+            <tr><td>Supervisor Rule</td><td>EMPLOYEE</td><td>An employee cannot supervise themselves</td></tr>
+            <tr bgcolor="#F8FAFC"><td>Dependent Ownership</td><td>DEPENDENT</td><td>Every dependent belongs to exactly one guest</td></tr>
+            <tr><td>Reservation Date Rule</td><td>RESERVATION</td><td>Res_Date &lt;= Check_In and Check_Out &gt; Check_In</td></tr>
+            <tr bgcolor="#F8FAFC"><td>Reservation Status</td><td>RESERVATION</td><td>Pending, Confirmed, Cancelled, or Completed</td></tr>
+            <tr><td>Room Type Rule</td><td>ROOM</td><td>Type must be Single, Double, or Suite</td></tr>
+            <tr bgcolor="#F8FAFC"><td>Non-negative Values</td><td>ROOM, SERVICE, RESERVATION, RESERVATION_ROOM, RESERVATION_SERVICE</td><td>Prices, costs, rates, and total amount must be &gt;= 0</td></tr>
+            <tr><td>Positive Quantity</td><td>RESERVATION_SERVICE</td><td>Quantity must be greater than zero</td></tr>
+            <tr bgcolor="#F8FAFC"><td>Room Availability</td><td>RESERVATION / RESERVATION_ROOM</td><td>Non-cancelled reservations must not overlap for the same room</td></tr>
+            <tr><td>Reservation Room Requirement</td><td>RESERVATION_ROOM</td><td>Every reservation must include at least one room</td></tr>
+            <tr bgcolor="#F8FAFC"><td>Reservation Staff Requirement</td><td>RESERVATION_STAFF</td><td>Every reservation must have at least one employee action</td></tr>
+            <tr><td>Guest Reservation Requirement</td><td>RESERVATION</td><td>Every guest must have at least one reservation</td></tr>
+        </table>
+        >
+    ];
+
+    /* =========================
+       CATALOG LAYOUT
+    ========================= */
+
+    TABLES_CATALOG -> COLUMNS_CATALOG [style=invis, weight=10];
+    COLUMNS_CATALOG -> RELATIONSHIPS_CATALOG [style=invis, weight=10];
+    RELATIONSHIPS_CATALOG -> CONSTRAINTS_CATALOG [style=invis, weight=10];
+}

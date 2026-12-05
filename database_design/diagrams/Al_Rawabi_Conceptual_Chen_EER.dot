@@ -1,0 +1,248 @@
+digraph AlRawabi_Conceptual_Chen_EER {
+    layout=neato;
+    bgcolor="#F8FAFC";
+    fontname="Helvetica";
+    label="Al-Rawabi Hotel Reservation System — Conceptual Chen EER Diagram";
+    labelloc=t;
+    fontsize=18;
+    fontcolor="#0F172A";
+
+    node [fontname="Helvetica", fontsize=10];
+    edge [fontname="Helvetica", fontsize=9, color="#1E293B", penwidth=1.5];
+
+    // =========================
+    // ENTITIES
+    // =========================
+
+    PERSON [shape=box, style="filled,bold", fillcolor="#E2E8F0", color="#0F172A", penwidth=2.2, width=1.6, height=0.65, pos="10.0,11.1!", label="PERSON"];
+    EMPLOYEE [shape=box, style="filled,bold", fillcolor="#E2E8F0", color="#0F172A", penwidth=2.2, width=1.6, height=0.65, pos="5.2,8.7!", label="EMPLOYEE"];
+    GUEST [shape=box, style="filled,bold", fillcolor="#E2E8F0", color="#0F172A", penwidth=2.2, width=1.6, height=0.65, pos="14.8,8.7!", label="GUEST"];
+
+    // Weak Entity
+    DEPENDENT [shape=box, peripheries=2, style="filled,bold", fillcolor="#E2E8F0", color="#0F172A", penwidth=2.2, width=1.6, height=0.65, pos="18.5,5.1!", label="DEPENDENT"];
+
+    RESERVATION [shape=box, style="filled,bold", fillcolor="#E2E8F0", color="#0F172A", penwidth=2.2, width=1.8, height=0.65, pos="10.4,5.25!", label="RESERVATION"];
+    ROOM [shape=box, style="filled,bold", fillcolor="#E2E8F0", color="#0F172A", penwidth=2.2, width=1.6, height=0.65, pos="8.7,1.47!", label="ROOM"];
+    SERVICE [shape=box, style="filled,bold", fillcolor="#E2E8F0", color="#0F172A", penwidth=2.2, width=1.6, height=0.65, pos="2.1,2.87!", label="SERVICE"];
+
+    // =========================
+    // ISA SPECIALIZATION
+    // Total, Overlapping
+    // =========================
+
+    ISA_PERSON [shape=circle, style="filled,bold", fillcolor="#FFFFFF", color="#0F172A", penwidth=2.0, width=0.45, pos="10.0,9.94!", label="o"];
+
+    // =========================
+    // RELATIONSHIPS
+    // =========================
+
+    SUPERVISES [shape=diamond, style="filled,bold", fillcolor="#FEF3C7", color="#B45309", penwidth=1.8, width=1.4, height=0.75, pos="1.9,8.26!", label="Supervises"];
+
+    HANDLES [shape=diamond, style="filled,bold", fillcolor="#FEF3C7", color="#B45309", penwidth=1.8, width=1.5, height=0.75, pos="7.3,7.0!", label="Handles"];
+
+    MAKES [shape=diamond, style="filled,bold", fillcolor="#FEF3C7", color="#B45309", penwidth=1.8, width=1.5, height=0.75, pos="13.3,7.0!", label="Makes"];
+
+    // Identifying Relationship
+    HAS_DEP [shape=diamond, peripheries=2, style="filled,bold", fillcolor="#FEF3C7", color="#B45309", penwidth=1.8, width=1.4, height=0.75, pos="17.0,7.0!", label="Has"];
+
+    INCLUDES [shape=diamond, style="filled,bold", fillcolor="#FEF3C7", color="#B45309", penwidth=1.8, width=1.5, height=0.75, pos="9.3,2.94!", label="Includes"];
+
+    REQUESTS [shape=diamond, style="filled,bold", fillcolor="#FEF3C7", color="#B45309", penwidth=1.8, width=1.5, height=0.75, pos="4.9,4.41!", label="Requests"];
+
+    // =========================
+    // PERSON ATTRIBUTES
+    // =========================
+
+    Person_ID [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="6.9,11.4!", label=<<U><B>Person_ID</B></U>>];
+
+    Full_Name [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="10.0,12.0!", label="Full_Name"];
+
+    First_Name [shape=ellipse, style=filled, fillcolor="#DBEAFE", color="#1D4ED8", pos="7.9,12.6!", label="First_Name"];
+
+    Middle_Name [shape=ellipse, style=filled, fillcolor="#DBEAFE", color="#1D4ED8", pos="10.0,12.67!", label="Middle_Name"];
+
+    Last_Name [shape=ellipse, style=filled, fillcolor="#DBEAFE", color="#1D4ED8", pos="12.1,12.6!", label="Last_Name"];
+
+    Phone_Numbers [shape=ellipse, peripheries=2, style=filled, fillcolor="#FEF9C3", color="#CA8A04", penwidth=1.6, pos="13.3,11.4!", label="Phone_Numbers"];
+
+    Person_ID -> PERSON [dir=none];
+    Full_Name -> PERSON [dir=none];
+    First_Name -> Full_Name [dir=none];
+    Middle_Name -> Full_Name [dir=none];
+    Last_Name -> Full_Name [dir=none];
+    Phone_Numbers -> PERSON [dir=none, color="black:black"];
+
+    // =========================
+    // ISA CONNECTIONS
+    // =========================
+
+    PERSON -> ISA_PERSON [dir=none, color="black:invis:black", penwidth=1.4];
+    ISA_PERSON -> EMPLOYEE [dir=none];
+    ISA_PERSON -> GUEST [dir=none];
+
+    // =========================
+    // EMPLOYEE ATTRIBUTES
+    // =========================
+
+    Hire_Date [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="3.3,9.6!", label="Hire_Date"];
+
+    Hire_Date -> EMPLOYEE [dir=none];
+
+    // Recursive Relationship
+    EMPLOYEE -> SUPERVISES [dir=none, label="1"];
+    SUPERVISES -> EMPLOYEE [dir=none, label="N"];
+
+    // =========================
+    // GUEST ATTRIBUTES
+    // =========================
+
+    National_ID [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="17.3,10.0!", label="National_ID (UQ, Optional)"];
+
+    Passport_No [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="19.0,9.3!", label="Passport_No (UQ, Optional)"];
+
+    Birth_Date [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="17.5,8.4!", label="Birth_Date"];
+
+    Age [shape=ellipse, style="filled,dashed", fillcolor="#F3E8FF", color="#7E22CE", pos="19.16,8.4!", label="Age"];
+
+    National_ID -> GUEST [dir=none];
+    Passport_No -> GUEST [dir=none];
+    Birth_Date -> GUEST [dir=none];
+    GUEST -> Age [dir=none, style=dashed, color="#7E22CE"];
+
+    // =========================
+    // DEPENDENT ATTRIBUTES
+    // =========================
+
+    Dependent_ID [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="16.3,4.03!", label=<<U><B>Dependent_ID</B></U>>];
+
+    Dependent_Name [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="18.4,3.61!", label="Dependent_Name"];
+
+    Relationship [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="19.0,6.33!", label="Relationship"];
+
+    Gender [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="19.2,4.37!", label="Gender"];
+
+    Dependent_Birth_Date [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="20.8,5.0!", label="Birth_Date"];
+
+    Dependent_Age [shape=ellipse, style="filled,dashed", fillcolor="#F3E8FF", color="#7E22CE", pos="21.4,6.0!", label="Age"];
+
+    // Guest owns dependents:
+    // One guest may have zero or many dependents.
+    // Every dependent belongs to exactly one guest.
+
+    GUEST -> HAS_DEP [dir=none, label="1"];
+HAS_DEP -> DEPENDENT [dir=none, label="N", color="black:invis:black", penwidth=1.4];
+
+    DEPENDENT -> Dependent_ID [dir=none];
+    DEPENDENT -> Dependent_Name [dir=none];
+    DEPENDENT -> Relationship [dir=none];
+    DEPENDENT -> Gender [dir=none];
+    DEPENDENT -> Dependent_Birth_Date [dir=none];
+    DEPENDENT -> Dependent_Age [dir=none, style=dashed, color="#7E22CE"];
+
+    // =========================
+    // HANDLES (EMPLOYEE - RESERVATION)
+    // =========================
+
+    Action_ID [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="4.7,7.17!", label=<<U><B>Action_ID</B></U>>];
+
+    Action_Type [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="4.6,6.51!", label="Action_Type"];
+
+    Action_Timestamp [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="4.9,5.85!", label="Action_Timestamp"];
+
+    EMPLOYEE -> HANDLES [dir=none, label="N"];
+    HANDLES -> RESERVATION [dir=none, label="N", color="black:invis:black", penwidth=1.4];
+
+    Action_ID -> HANDLES [dir=none];
+    Action_Type -> HANDLES [dir=none];
+    Action_Timestamp -> HANDLES [dir=none];
+
+    // =========================
+    // MAKES (GUEST - RESERVATION)
+    // =========================
+
+    GUEST -> MAKES [dir=none, label="N", color="black:invis:black", penwidth=1.4];
+    MAKES -> RESERVATION [dir=none, label="1", color="black:invis:black", penwidth=1.4];
+
+    // =========================
+    // RESERVATION ATTRIBUTES
+    // =========================
+
+    Res_ID [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="13.1,5.67!", label=<<U><B>Res_ID</B></U>>];
+
+    Res_Date [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="13.5,4.97!", label="Res_Date"];
+
+    Check_In [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="13.1,4.27!", label="Check_In"];
+
+    Check_Out [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="12.0,3.61!", label="Check_Out"];
+
+    Reservation_Status [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="8.0,5.55!", label="Reservation_Status"];
+
+    // Stored calculated attribute
+    Total_Amount [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="7.3,4.25!", label="Total_Amount"];
+
+    Duration [shape=ellipse, style="filled,dashed", fillcolor="#F3E8FF", color="#7E22CE", pos="14.24,3.67!", label="Duration"];
+
+    RESERVATION -> Res_ID [dir=none];
+    RESERVATION -> Res_Date [dir=none];
+    RESERVATION -> Check_In [dir=none];
+    RESERVATION -> Check_Out [dir=none];
+    RESERVATION -> Reservation_Status [dir=none];
+    RESERVATION -> Total_Amount [dir=none];
+    RESERVATION -> Duration [dir=none, style=dashed, color="#7E22CE"];
+
+    // =========================
+    // INCLUDES (RESERVATION - ROOM)
+    // =========================
+
+    Rate_Per_Night [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="6.64,2.94!", label="Rate_Per_Night"];
+
+    RESERVATION -> INCLUDES [dir=none, label="N", color="black:invis:black", penwidth=1.4];
+    INCLUDES -> ROOM [dir=none, label="N"];
+
+    Rate_Per_Night -> INCLUDES [dir=none];
+
+    // =========================
+    // ROOM ATTRIBUTES
+    // =========================
+
+    Room_No [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="6.1,1.61!", label=<<U><B>Room_No</B></U>>];
+
+    Type [shape=ellipse, style=filled, fillcolor="#DCFCE8", color="#15803D", pos="7.2,0.63!", label="Type"];
+
+    Price_Per_Night [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="9.6,0.63!", label="Price_Per_Night"];
+
+    Availability_Status [shape=ellipse, style="filled,dashed", fillcolor="#F3E8FF", color="#7E22CE", pos="11.8,1.47!", label="Availability_Status"];
+
+    ROOM -> Room_No [dir=none];
+    ROOM -> Type [dir=none];
+    ROOM -> Price_Per_Night [dir=none];
+    ROOM -> Availability_Status [dir=none, style=dashed, color="#7E22CE"];
+
+    // =========================
+    // REQUESTS (RESERVATION - SERVICE)
+    // =========================
+
+    Quantity [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="2.3,4.97!", label="Quantity"];
+
+    Unit_Cost_At_Request [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="4.3,5.25!", label="Unit_Cost_At_Request"];
+
+    RESERVATION -> REQUESTS [dir=none, label="N"];
+    REQUESTS -> SERVICE [dir=none, label="N"];
+
+    Quantity -> REQUESTS [dir=none];
+    Unit_Cost_At_Request -> REQUESTS [dir=none];
+
+    // =========================
+    // SERVICE ATTRIBUTES
+    // =========================
+
+    Service_ID [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="0.96,1.79!", label=<<U><B>Service_ID</B></U>>];
+
+    Service_Name [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="2.9,1.61!", label="Service_Name (UQ)"];
+
+    Cost [shape=ellipse, style=filled, fillcolor="#DCFCE7", color="#15803D", pos="4.44,2.24!", label="Cost"];
+
+    SERVICE -> Service_ID [dir=none];
+    SERVICE -> Service_Name [dir=none];
+    SERVICE -> Cost [dir=none];
+}
