@@ -1,7 +1,6 @@
-```sql
 -- Al-Rawabi Hotel Reservation System
--- Physical Database Schema (MySQL 8.0 / InnoDB)
--- Aligned with the approved Physical Schema and Logical 3NF ERD
+-- Full Physical Database Schema + Triggers (MySQL 8.0 / InnoDB)
+-- Aligned with Hotel_Reservation_3.docx, Logical 3NF ERD, Physical Schema, and System Catalog
 
 CREATE DATABASE IF NOT EXISTS al_rawabi_hotel
     CHARACTER SET utf8mb4
@@ -10,6 +9,12 @@ CREATE DATABASE IF NOT EXISTS al_rawabi_hotel
 USE al_rawabi_hotel;
 
 SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TRIGGER IF EXISTS trg_res_room_no_overlap_ins;
+DROP TRIGGER IF EXISTS trg_reservation_no_overlap_upd;
+DROP TRIGGER IF EXISTS trg_res_room_min_one_del;
+DROP TRIGGER IF EXISTS trg_res_staff_min_one_del;
+DROP TRIGGER IF EXISTS trg_res_service_min_one_del;
 
 DROP TABLE IF EXISTS Reservation_Service;
 DROP TABLE IF EXISTS Reservation_Room;
@@ -27,7 +32,6 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 
 -- 1. PERSON
-
 CREATE TABLE Person (
     Person_ID INT UNSIGNED NOT NULL AUTO_INCREMENT,
     First_Name VARCHAR(100) NOT NULL,
@@ -39,7 +43,6 @@ CREATE TABLE Person (
 
 
 -- 2. PERSON_PHONE
-
 CREATE TABLE Person_Phone (
     Person_ID INT UNSIGNED NOT NULL,
     Phone_Number VARCHAR(32) NOT NULL,
@@ -54,7 +57,6 @@ CREATE TABLE Person_Phone (
 
 
 -- 3. EMPLOYEE
-
 CREATE TABLE Employee (
     Employee_ID INT UNSIGNED NOT NULL AUTO_INCREMENT,
     Person_ID INT UNSIGNED NOT NULL,
@@ -82,7 +84,6 @@ CREATE TABLE Employee (
 
 
 -- 4. GUEST
-
 CREATE TABLE Guest (
     Guest_ID INT UNSIGNED NOT NULL AUTO_INCREMENT,
     Person_ID INT UNSIGNED NOT NULL,
@@ -107,7 +108,6 @@ CREATE TABLE Guest (
 
 
 -- 5. DEPENDENT
-
 CREATE TABLE Dependent (
     Guest_ID INT UNSIGNED NOT NULL,
     Dependent_ID INT UNSIGNED NOT NULL,
@@ -126,7 +126,6 @@ CREATE TABLE Dependent (
 
 
 -- 6. ROOM
-
 CREATE TABLE Room (
     Room_No VARCHAR(20) NOT NULL,
     Type VARCHAR(30) NOT NULL,
@@ -143,7 +142,6 @@ CREATE TABLE Room (
 
 
 -- 7. RESERVATION
-
 CREATE TABLE Reservation (
     Res_ID INT UNSIGNED NOT NULL AUTO_INCREMENT,
     Guest_ID INT UNSIGNED NOT NULL,
@@ -179,7 +177,6 @@ CREATE TABLE Reservation (
 
 
 -- 8. RESERVATION_STAFF
-
 CREATE TABLE Reservation_Staff (
     Action_ID INT UNSIGNED NOT NULL AUTO_INCREMENT,
     Res_ID INT UNSIGNED NOT NULL,
@@ -205,7 +202,6 @@ CREATE TABLE Reservation_Staff (
 
 
 -- 9. RESERVATION_ROOM
-
 CREATE TABLE Reservation_Room (
     Res_ID INT UNSIGNED NOT NULL,
     Room_No VARCHAR(20) NOT NULL,
@@ -231,7 +227,6 @@ CREATE TABLE Reservation_Room (
 
 
 -- 10. SERVICE
-
 CREATE TABLE Service (
     Service_ID INT UNSIGNED NOT NULL AUTO_INCREMENT,
     Service_Name VARCHAR(120) NOT NULL,
@@ -247,7 +242,6 @@ CREATE TABLE Service (
 
 
 -- 11. RESERVATION_SERVICE
-
 CREATE TABLE Reservation_Service (
     Res_ID INT UNSIGNED NOT NULL,
     Service_ID INT UNSIGNED NOT NULL,
@@ -274,4 +268,125 @@ CREATE TABLE Reservation_Service (
     CONSTRAINT chk_res_service_unit_cost_non_negative
         CHECK (Unit_Cost_At_Request >= 0)
 ) ENGINE=InnoDB;
-```
+
+
+-- ============================================================
+-- TRIGGERS (BR-05, BR-07, BR-10, BR-11)
+-- ============================================================
+
+DELIMITER $$
+
+-- BR-07: Prevent overlapping non-cancelled date ranges when assigning a room
+CREATE TRIGGER trg_res_room_no_overlap_ins
+BEFORE INSERT ON Reservation_Room
+FOR EACH ROW
+BEGIN
+    DECLARE v_res_status VARCHAR(20);
+    DECLARE v_check_in DATE;
+    DECLARE v_check_out DATE;
+    DECLARE v_conflict_count INT DEFAULT 0;
+
+    SELECT Reservation_Status, Check_In, Check_Out
+      INTO v_res_status, v_check_in, v_check_out
+      FROM Reservation
+     WHERE Res_ID = NEW.Res_ID;
+
+    IF v_res_status IS NOT NULL AND v_res_status <> 'Cancelled' THEN
+        SELECT COUNT(*)
+          INTO v_conflict_count
+          FROM Reservation_Room rr
+          JOIN Reservation r ON r.Res_ID = rr.Res_ID
+         WHERE rr.Room_No = NEW.Room_No
+           AND rr.Res_ID <> NEW.Res_ID
+           AND r.Reservation_Status <> 'Cancelled'
+           AND v_check_in < r.Check_Out
+           AND v_check_out > r.Check_In;
+
+        IF v_conflict_count > 0 THEN
+            SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Room is already booked for an overlapping non-cancelled date range';
+        END IF;
+    END IF;
+END$$
+
+-- BR-07: Prevent overlapping non-cancelled date ranges when updating reservation dates/status
+CREATE TRIGGER trg_reservation_no_overlap_upd
+BEFORE UPDATE ON Reservation
+FOR EACH ROW
+BEGIN
+    DECLARE v_conflict_count INT DEFAULT 0;
+
+    IF NEW.Reservation_Status <> 'Cancelled' THEN
+        SELECT COUNT(*)
+          INTO v_conflict_count
+          FROM Reservation_Room rr_new
+          JOIN Reservation_Room rr_old ON rr_new.Room_No = rr_old.Room_No
+          JOIN Reservation r_other ON r_other.Res_ID = rr_old.Res_ID
+         WHERE rr_new.Res_ID = NEW.Res_ID
+           AND r_other.Res_ID <> NEW.Res_ID
+           AND r_other.Reservation_Status <> 'Cancelled'
+           AND NEW.Check_In < r_other.Check_Out
+           AND NEW.Check_Out > r_other.Check_In;
+
+        IF v_conflict_count > 0 THEN
+            SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Updated dates conflict with another non-cancelled reservation for the same room';
+        END IF;
+    END IF;
+END$$
+
+-- BR-10: Prevent deleting the last room from a reservation
+CREATE TRIGGER trg_res_room_min_one_del
+BEFORE DELETE ON Reservation_Room
+FOR EACH ROW
+BEGIN
+    DECLARE v_room_count INT DEFAULT 0;
+
+    SELECT COUNT(*)
+      INTO v_room_count
+      FROM Reservation_Room
+     WHERE Res_ID = OLD.Res_ID;
+
+    IF v_room_count <= 1 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Cannot remove the last room from a reservation; at least one room is required';
+    END IF;
+END$$
+
+-- BR-05: Prevent deleting the last staff action from a reservation
+CREATE TRIGGER trg_res_staff_min_one_del
+BEFORE DELETE ON Reservation_Staff
+FOR EACH ROW
+BEGIN
+    DECLARE v_staff_count INT DEFAULT 0;
+
+    SELECT COUNT(*)
+      INTO v_staff_count
+      FROM Reservation_Staff
+     WHERE Res_ID = OLD.Res_ID;
+
+    IF v_staff_count <= 1 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Cannot remove the last staff action from a reservation; at least one action is required';
+    END IF;
+END$$
+
+-- BR-11: Prevent deleting the last reservation link for a catalog service (Total 1..N on Service)
+CREATE TRIGGER trg_res_service_min_one_del
+BEFORE DELETE ON Reservation_Service
+FOR EACH ROW
+BEGIN
+    DECLARE v_srv_count INT DEFAULT 0;
+
+    SELECT COUNT(*)
+      INTO v_srv_count
+      FROM Reservation_Service
+     WHERE Service_ID = OLD.Service_ID;
+
+    IF v_srv_count <= 1 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Cannot remove the last reservation link for a catalog service (Total 1..N on Service)';
+    END IF;
+END$$
+
+DELIMITER ;
