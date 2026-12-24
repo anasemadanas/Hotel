@@ -1,3 +1,4 @@
+
 digraph AlRawabi_Physical_Schema {
     graph [
         rankdir=LR,
@@ -41,34 +42,36 @@ digraph AlRawabi_Physical_Schema {
     Employee [label=<
         <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
             <TR><TD COLSPAN="4" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>Employee (InnoDB)</B></FONT></TD></TR>
-            <TR><TD><FONT COLOR="#B45309"><B>PK, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Person_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, AI</B></FONT></TD><TD ALIGN="LEFT"><B>Employee_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#1D4ED8"><B>FK, UQ</B></FONT></TD><TD ALIGN="LEFT">Person_ID</TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
             <TR><TD></TD><TD ALIGN="LEFT">Hire_Date</TD><TD ALIGN="RIGHT">DATE</TD><TD ALIGN="RIGHT">NULL</TD></TR>
             <TR><TD><FONT COLOR="#1D4ED8"><B>FK, IDX</B></FONT></TD><TD ALIGN="LEFT">Supervisor_ID</TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NULL</TD></TR>
-            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">CHECK (Supervisor_ID &lt;&gt; Person_ID)</FONT></TD></TR>
+            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">UNIQUE (Person_ID) | KEY ix_employee_supervisor (Supervisor_ID) | CHECK (Supervisor_ID IS NULL OR Supervisor_ID &lt;&gt; Employee_ID)</FONT></TD></TR>
         </TABLE>
     >];
 
     Guest [label=<
         <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
             <TR><TD COLSPAN="4" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>Guest (InnoDB)</B></FONT></TD></TR>
-            <TR><TD><FONT COLOR="#B45309"><B>PK, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Person_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK, AI</B></FONT></TD><TD ALIGN="LEFT"><B>Guest_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#1D4ED8"><B>FK, UQ</B></FONT></TD><TD ALIGN="LEFT">Person_ID</TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
             <TR><TD><FONT COLOR="#15803D"><B>UQ</B></FONT></TD><TD ALIGN="LEFT">National_ID</TD><TD ALIGN="RIGHT">VARCHAR(100)</TD><TD ALIGN="RIGHT">NULL</TD></TR>
             <TR><TD><FONT COLOR="#15803D"><B>UQ</B></FONT></TD><TD ALIGN="LEFT">Passport_No</TD><TD ALIGN="RIGHT">VARCHAR(100)</TD><TD ALIGN="RIGHT">NULL</TD></TR>
             <TR><TD></TD><TD ALIGN="LEFT">Birth_Date</TD><TD ALIGN="RIGHT">DATE</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
-            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">UNIQUE (National_ID) | UNIQUE (Passport_No) | CHECK (National_ID IS NOT NULL OR Passport_No IS NOT NULL)</FONT></TD></TR>
+            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">UNIQUE (Person_ID) | UNIQUE (National_ID) | UNIQUE (Passport_No) | CHECK (National_ID IS NOT NULL OR Passport_No IS NOT NULL)</FONT></TD></TR>
         </TABLE>
     >];
 
     Dependent [label=<
         <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
             <TR><TD COLSPAN="4" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>Dependent (InnoDB)</B></FONT></TD></TR>
-            <TR><TD><FONT COLOR="#B45309"><B>PK, AI</B></FONT></TD><TD ALIGN="LEFT"><B>Dependent_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
-            <TR><TD><FONT COLOR="#1D4ED8"><B>FK, IDX</B></FONT></TD><TD ALIGN="LEFT">Guest_ID</TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK1, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Guest_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
+            <TR><TD><FONT COLOR="#B45309"><B>PK2</B></FONT></TD><TD ALIGN="LEFT"><B>Dependent_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
             <TR><TD></TD><TD ALIGN="LEFT">Dependent_Name</TD><TD ALIGN="RIGHT">VARCHAR(200)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
             <TR><TD></TD><TD ALIGN="LEFT">Relationship</TD><TD ALIGN="RIGHT">VARCHAR(60)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
             <TR><TD></TD><TD ALIGN="LEFT">Gender</TD><TD ALIGN="RIGHT">VARCHAR(30)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
             <TR><TD></TD><TD ALIGN="LEFT">Birth_Date</TD><TD ALIGN="RIGHT">DATE</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
-            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">KEY ix_dependent_guest (Guest_ID)</FONT></TD></TR>
+         
         </TABLE>
     >];
 
@@ -139,16 +142,90 @@ digraph AlRawabi_Physical_Schema {
         </TABLE>
     >];
 
-    Person -> Person_Phone [dir=both, arrowtail=tee, arrowhead=crowtee, color="#047857"];
-    Person -> Employee [dir=both, arrowtail=tee, arrowhead=teeodot, color="#0369A1"];
-    Person -> Guest [dir=both, arrowtail=tee, arrowhead=teeodot, color="#0369A1"];
-    Employee -> Employee [dir=both, arrowtail=crowodot, arrowhead=teeodot, label=" Supervises", color="#B45309"];
-    Guest -> Dependent [dir=both, arrowtail=tee, arrowhead=crowodot, color="#5B21B6"];
-    Guest -> Reservation [dir=both, arrowtail=tee, arrowhead=crowtee, color="#1E3A8A"];
-    Employee -> Reservation_Staff [dir=both, arrowtail=tee, arrowhead=crowodot, color="#7C2D12"];
-    Reservation -> Reservation_Staff [dir=both, arrowtail=tee, arrowhead=crowtee, color="#7C2D12"];
-    Reservation -> Reservation_Room [dir=both, arrowtail=tee, arrowhead=crowtee, color="#7C2D12"];
-    Room -> Reservation_Room [dir=both, arrowtail=tee, arrowhead=crowodot, color="#7C2D12"];
-    Reservation -> Reservation_Service [dir=both, arrowtail=tee, arrowhead=crowodot, color="#0F766E"];
-    Service -> Reservation_Service [dir=both, arrowtail=tee, arrowhead=crowodot, color="#0F766E"];
+    // Relationships
+
+    Person -> Person_Phone [
+        dir=both,
+        arrowtail=tee,
+        arrowhead=crowtee,
+        color="#047857"
+    ];
+
+    Person -> Employee [
+        dir=both,
+        arrowtail=tee,
+        arrowhead=teeodot,
+        color="#0369A1"
+    ];
+
+    Person -> Guest [
+        dir=both,
+        arrowtail=tee,
+        arrowhead=teeodot,
+        color="#0369A1"
+    ];
+
+    Employee -> Employee [
+        dir=both,
+        arrowtail=crowodot,
+        arrowhead=teeodot,
+        label=" Supervises",
+        color="#B45309"
+    ];
+
+    Guest -> Dependent [
+        dir=both,
+        arrowtail=tee,
+        arrowhead=crowodot,
+        color="#5B21B6"
+    ];
+
+    Guest -> Reservation [
+        dir=both,
+        arrowtail=tee,
+        arrowhead=crowtee,
+        color="#1E3A8A"
+    ];
+
+    Employee -> Reservation_Staff [
+        dir=both,
+        arrowtail=tee,
+        arrowhead=crowodot,
+        color="#7C2D12"
+    ];
+
+    Reservation -> Reservation_Staff [
+        dir=both,
+        arrowtail=tee,
+        arrowhead=crowtee,
+        color="#7C2D12"
+    ];
+
+    Reservation -> Reservation_Room [
+        dir=both,
+        arrowtail=tee,
+        arrowhead=crowtee,
+        color="#7C2D12"
+    ];
+
+    Room -> Reservation_Room [
+        dir=both,
+        arrowtail=tee,
+        arrowhead=crowodot,
+        color="#7C2D12"
+    ];
+
+    Reservation -> Reservation_Service [
+        dir=both,
+        arrowtail=tee,
+        arrowhead=crowodot,
+        color="#0F766E"
+    ];
+
+Service -> Reservation_Service [
+    dir=both,
+    arrowtail=tee,
+    arrowhead=crowtee,
+    color="#0F766E"
+];
 }
