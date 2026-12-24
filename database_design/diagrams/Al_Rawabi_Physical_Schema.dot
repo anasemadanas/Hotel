@@ -1,18 +1,24 @@
-digraph AlRawabi_Physical_Schema_MySQL8 {
+digraph AlRawabi_Physical_Schema {
     graph [
         rankdir=LR,
-        splines=ortho,
-        nodesep=0.55,
-        ranksep=0.95,
+        splines=polyline,
+        nodesep=0.65,
+        ranksep=1.05,
         bgcolor="#F8FAFC",
+        pad="0.4",
         fontname="Helvetica",
-        label="Al-Rawabi Hotel Reservation System — Physical Database Schema (MySQL 8.0 / InnoDB)",
+        label="Al-Rawabi Hotel Reservation System — Physical Database Schema",
         labelloc=t,
         fontsize=18,
         fontcolor="#0F172A"
     ];
+
     node [shape=plain, fontname="Helvetica", fontsize=9.5];
-    edge [fontname="Helvetica", fontsize=8.5, color="#1E293B", penwidth=1.4];
+    edge [fontname="Helvetica", fontsize=8.5, fontcolor="#0F172A", color="#1E293B", penwidth=1.6];
+
+    { rank=same; Reservation_Service; }
+    { rank=same; Service; }
+    Reservation_Service -> Service [style=invis, weight=10];
 
     Person [label=<
         <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
@@ -42,7 +48,7 @@ digraph AlRawabi_Physical_Schema_MySQL8 {
         </TABLE>
     >];
 
-Guest [label=<
+    Guest [label=<
         <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
             <TR><TD COLSPAN="4" BGCOLOR="#0F172A"><FONT COLOR="#FFFFFF"><B>Guest (InnoDB)</B></FONT></TD></TR>
             <TR><TD><FONT COLOR="#B45309"><B>PK, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Person_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
@@ -67,7 +73,7 @@ Guest [label=<
     >];
 
     Reservation_Staff [label=<
-        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#7C2D12">
             <TR><TD COLSPAN="4" BGCOLOR="#7C2D12"><FONT COLOR="#FFFFFF"><B>Reservation_Staff (InnoDB)</B></FONT></TD></TR>
             <TR><TD><FONT COLOR="#B45309"><B>PK, AI</B></FONT></TD><TD ALIGN="LEFT"><B>Action_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
             <TR><TD><FONT COLOR="#1D4ED8"><B>FK, IDX</B></FONT></TD><TD ALIGN="LEFT">Res_ID</TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
@@ -88,12 +94,12 @@ Guest [label=<
             <TR><TD><FONT COLOR="#15803D"><B>IDX2</B></FONT></TD><TD ALIGN="LEFT">Check_Out</TD><TD ALIGN="RIGHT">DATE</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
             <TR><TD></TD><TD ALIGN="LEFT">Reservation_Status</TD><TD ALIGN="RIGHT">VARCHAR(20)</TD><TD ALIGN="RIGHT">NOT NULL DEFAULT 'Pending'</TD></TR>
             <TR><TD></TD><TD ALIGN="LEFT">Total_Amount</TD><TD ALIGN="RIGHT">DECIMAL(10,2)</TD><TD ALIGN="RIGHT">NOT NULL DEFAULT 0.00</TD></TR>
-<TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">CHECK (Res_Date &lt;= Check_In) | CHECK (Check_Out &gt; Check_In) | CHECK (Reservation_Status IN ('Pending','Confirmed','Cancelled','Completed')) | CHECK (Total_Amount &gt;= 0)</FONT></TD></TR>
+            <TR><TD COLSPAN="4" BGCOLOR="#F1F5F9" ALIGN="LEFT"><FONT POINT-SIZE="8">CHECK (Res_Date &lt;= Check_In) | CHECK (Check_Out &gt; Check_In) | CHECK (Reservation_Status IN ('Pending','Confirmed','Cancelled','Completed')) | CHECK (Total_Amount &gt;= 0)</FONT></TD></TR>
         </TABLE>
     >];
 
     Reservation_Room [label=<
-        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#7C2D12">
             <TR><TD COLSPAN="4" BGCOLOR="#7C2D12"><FONT COLOR="#FFFFFF"><B>Reservation_Room (InnoDB)</B></FONT></TD></TR>
             <TR><TD><FONT COLOR="#B45309"><B>PK1, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Res_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
             <TR><TD><FONT COLOR="#B45309"><B>PK2, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Room_No</B></TD><TD ALIGN="RIGHT">VARCHAR(20)</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
@@ -113,7 +119,7 @@ Guest [label=<
     >];
 
     Reservation_Service [label=<
-        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#334155">
+        <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFFFFF" COLOR="#7C2D12">
             <TR><TD COLSPAN="4" BGCOLOR="#7C2D12"><FONT COLOR="#FFFFFF"><B>Reservation_Service (InnoDB)</B></FONT></TD></TR>
             <TR><TD><FONT COLOR="#B45309"><B>PK1, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Res_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
             <TR><TD><FONT COLOR="#B45309"><B>PK2, FK</B></FONT></TD><TD ALIGN="LEFT"><B>Service_ID</B></TD><TD ALIGN="RIGHT">INT UNSIGNED</TD><TD ALIGN="RIGHT">NOT NULL</TD></TR>
@@ -133,19 +139,16 @@ Guest [label=<
         </TABLE>
     >];
 
-    // Pure Crow's Foot Edges with Referential Integrity Actions Only
-    Person -> Person_Phone [dir=both, arrowtail=tee, arrowhead=crowtee, label=" ON DELETE CASCADE"];
-    Person -> Employee [dir=both, arrowtail=tee, arrowhead=teeodot, label=" ON DELETE CASCADE"];
-    Person -> Guest [dir=both, arrowtail=tee, arrowhead=teeodot, label=" ON DELETE CASCADE"];
-    Employee -> Employee [dir=both, arrowtail=crowodot, arrowhead=teeodot, label=" ON DELETE SET NULL"];
-    Employee -> Reservation_Staff [dir=both, arrowtail=tee, arrowhead=crowodot, label=" ON DELETE RESTRICT"];
-    Reservation -> Reservation_Staff [dir=both, arrowtail=tee, arrowhead=crowtee, label=" ON DELETE CASCADE"];
-    Guest -> Reservation [dir=both, arrowtail=tee, arrowhead=crowtee, label=" ON DELETE RESTRICT"];
-    Guest -> Dependent [dir=both, arrowtail=tee, arrowhead=crowodot, label=" ON DELETE CASCADE"];
-    Reservation -> Reservation_Room [dir=both, arrowtail=tee, arrowhead=crowtee, label=" ON DELETE CASCADE"];
-    Room -> Reservation_Room [dir=both, arrowtail=tee, arrowhead=crowodot, label=" ON DELETE RESTRICT"];
-    Reservation -> Reservation_Service [dir=both, arrowtail=tee, arrowhead=crowodot, label=" ON DELETE CASCADE"];
-    Service -> Reservation_Service [dir=both, arrowtail=tee, arrowhead=crowodot, label=" ON DELETE RESTRICT"];
-
-
+    Person -> Person_Phone [dir=both, arrowtail=tee, arrowhead=crowtee, color="#047857"];
+    Person -> Employee [dir=both, arrowtail=tee, arrowhead=teeodot, color="#0369A1"];
+    Person -> Guest [dir=both, arrowtail=tee, arrowhead=teeodot, color="#0369A1"];
+    Employee -> Employee [dir=both, arrowtail=crowodot, arrowhead=teeodot, label=" Supervises", color="#B45309"];
+    Guest -> Dependent [dir=both, arrowtail=tee, arrowhead=crowodot, color="#5B21B6"];
+    Guest -> Reservation [dir=both, arrowtail=tee, arrowhead=crowtee, color="#1E3A8A"];
+    Employee -> Reservation_Staff [dir=both, arrowtail=tee, arrowhead=crowodot, color="#7C2D12"];
+    Reservation -> Reservation_Staff [dir=both, arrowtail=tee, arrowhead=crowtee, color="#7C2D12"];
+    Reservation -> Reservation_Room [dir=both, arrowtail=tee, arrowhead=crowtee, color="#7C2D12"];
+    Room -> Reservation_Room [dir=both, arrowtail=tee, arrowhead=crowodot, color="#7C2D12"];
+    Reservation -> Reservation_Service [dir=both, arrowtail=tee, arrowhead=crowodot, color="#0F766E"];
+    Service -> Reservation_Service [dir=both, arrowtail=tee, arrowhead=crowodot, color="#0F766E"];
 }
